@@ -127,7 +127,9 @@ In [TUnit 2765](https://github.com/thomhurst/TUnit/pull/2765/commits), the final
 
 We tested a simple signal across 219 commits in a convenience sample of 15 TUnit pull requests. Compare the Git tree IDs of four consecutive commits, each directly following its parent. Flag A → B → A → B when A and B differ. Only 2765 and [2800](https://github.com/thomhurst/TUnit/pull/2800/commits) matched. Requiring five alternating commits missed 2800. The other cases were 2718, 2722, 2728, 2863, 2898, 2899, 2907, 2908, 2909, 2912, 2917, 2925 and 2926.
 
-At the first flag, check whether the test environment, instructions or evidence changed before trying the same repair again. Record what prompted the next decision. Alternating versions can be deliberate experiments. The pattern alone cannot tell us who was working or how much attention it took.
+[Git’s own regression test](https://github.com/git/git/blob/b8df996a24bc06948c56486b388fbc1434fcb18b/t/t3501-revert-cherry-pick.sh#L187-L202) deliberately alternates two file states. We replayed its three successive reversals in a temporary repository with Git 2.56.1. All three commit titles matched expectations. In a second run we deliberately replaced the second reversal’s title with the first one before continuing. The second and third title checks now failed. Both runs produced the same five file states in the same order and triggered both thresholds.
+
+Use the flag to ask which result the next attempt should establish and how to check it. In Git’s test, read the commit title. If that evidence is missing, leave the result unknown. The pattern alone cannot tell us who was working or how much attention it took.
 
 ## Who supplied the answer first?
 
