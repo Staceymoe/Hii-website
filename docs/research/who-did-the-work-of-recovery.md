@@ -32,6 +32,12 @@ Count every correction that cost someone time. To measure whether a fix held, co
 
 Suppose two editors start from the same outdated template. One corrects it on Monday. The other submits an older copy on Tuesday. Both may need help, but Tuesday’s submission alone tells us little about whether the correction worked. The next report started from the revised template gives us a chance to find out.
 
+## Who supplied the answer first?
+
+A [Wechaty pilot](https://github.com/wechaty/wechaty/issues/3728#issuecomment-8130284317) reported that a fresh session used an earlier lesson when prompted. Its [follow-up discussion](https://github.com/wechaty/wechaty/issues/3728#issuecomment-8130637269) raised a question that applies here. What if the person volunteers the answer before the system makes its first decision?
+
+Suppose an editor reminds the system to remove an expired exception. Save the first draft available before that reminder. If the draft already removed the exception, credit the earlier decision. If it kept the exception, record the error and check the revision. If no decision was observable yet, mark independent use unknown. Count the editor’s time in all three cases. Only include observable decisions made before help in the independent success rate, and report how many cases that excludes. People may step in earliest on the hardest tasks.
+
 ## Try coding three examples
 
 These examples are fictional. All three end with a verified report.
