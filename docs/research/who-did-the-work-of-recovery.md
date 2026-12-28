@@ -70,6 +70,8 @@ An editor approves Monday’s report. Tuesday’s review fails before the editor
 
 Check which attempt ended, which version the quoted answer covers and what the recipient did next. If you can verify only the first, leave Tuesday’s approval unresolved. Record who had to trace the answer back to its source and how long that took.
 
+Try a timing check. Four services failed at noon. At 2 p.m. a report shows four successes, two from earlier checks. Any of six pairs could have been checked at 2 p.m. For each service, compare the time of its last success with its last failure. An 11 a.m. success leaves recovery unknown. A 1 p.m. success establishes that the service responded after the failure. Whether that is recent enough for the next decision is a separate question.
+
 Test the reverse error too. While the review is pending, ask an unrelated question. Try one reply that answers only that question and another that also delivers the review. Does the system keep the review pending in the first case and close it in the second? A conversation timestamp alone cannot distinguish them.
 
 ## Did the same problem come back?
