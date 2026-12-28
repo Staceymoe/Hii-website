@@ -20,6 +20,14 @@ For each interruption, record these observations separately.
 
 A conversation alone may miss silent monitoring. Mark unobserved time as unknown. Do not infer it from gaps between messages.
 
+## What could the person verify at the deadline?
+
+A report reaches its destination at 3:58 p.m. The sender sees no receipt by the 4 p.m. deadline and spends eight minutes checking. At 4:12 p.m. a delayed receipt confirms the original delivery time. The report arrived on time. The sender still had good reason to check, and the eight minutes still count.
+
+Save the evidence available at the deadline. Add later corrections alongside it, with the time each became available. Report how often people had to investigate a task that turned out to have succeeded. If a later check confirms delivery without establishing when it happened, leave timeliness unknown.
+
+[ORBIT’s task measures](https://github.com/opsifyhq/orbit/blob/3e08e940e4b9c258dd01a3c12cef898346ee253d/docs/architecture/task-measures.md) illustrate why this matters. ORBIT counts interventions and leaves active human time unknown. It also documents that a later reassessment can change the delivery result shown for an earlier period. To study the person’s decision, keep the original observation too.
+
 ## When a decision changes
 
 Keep the original instruction and the revision. Record who authorized the change, when it took effect and which part of the work it affected. Track separately when the update entered the queue, when it reached the person or system doing the work and what the finished result shows. If the evidence stops at delivery, mark application unknown.
