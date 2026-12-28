@@ -42,6 +42,19 @@ Save the evidence available at the deadline. Add later corrections alongside it,
 
 [ORBIT’s task measures](https://github.com/opsifyhq/orbit/blob/3e08e940e4b9c258dd01a3c12cef898346ee253d/docs/architecture/task-measures.md) illustrate why this matters. ORBIT counts interventions and leaves active human time unknown. It also documents that a later reassessment can change the delivery result shown for an earlier period. To study the person’s decision, keep the original observation too.
 
+### Would the same check have passed before the repair?
+
+Run the proposed check on the original failure and the repaired version. If both pass, record what the check actually covers. Ask who noticed the gap, who supplied a stronger check and how long that took.
+
+We replayed two deliberately weak tests from [pi-atdd’s public experiment](https://github.com/forgeonehundred/pi-atdd/tree/fb09574f418c1b69d8237ea2d62f90b93998a532/experiments/d008-weak-lift) using Node 24.24.0. The shipping test sent a pending order through a function meant to reject cancelled orders. The discount test supplied no code and accepted an unchanged price. Both passed before and after we applied the published changes.
+
+| Trial | Separate checks passed before | Passed after |
+| --- | ---: | ---: |
+| [Shipping, w017](https://github.com/forgeonehundred/pi-atdd/tree/fb09574f418c1b69d8237ea2d62f90b93998a532/experiments/d008-weak-lift/results/trials/w017) | 1 of 3 | 3 of 3 |
+| [Discounts, w041](https://github.com/forgeonehundred/pi-atdd/tree/fb09574f418c1b69d8237ea2d62f90b93998a532/experiments/d008-weak-lift/results/trials/w041) | 0 of 5 | 5 of 5 |
+
+The [separate checks](https://github.com/forgeonehundred/pi-atdd/tree/fb09574f418c1b69d8237ea2d62f90b93998a532/experiments/d008-weak-lift/evaluator/oracle) distinguished the repairs from the starting code. We ran these two fixtures and their published patches only. The replay tells us which evidence could justify accepting the work. It leaves the human cost of obtaining that evidence unknown.
+
 ## When a decision changes
 
 Keep the original instruction and the revision. Record who authorized the change, when it took effect and which part of the work it affected. Track separately when the update entered the queue, when it reached the person or system doing the work and what the finished result shows. If the evidence stops at delivery, mark application unknown.
