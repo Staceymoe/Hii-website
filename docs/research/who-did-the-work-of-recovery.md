@@ -76,7 +76,9 @@ Test the reverse error too. While the review is pending, ask an unrelated questi
 
 Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
 
-Suppose two editors start from the same outdated template. One corrects it on Monday. The other submits an older copy on Tuesday. Both may need help, but Tuesday’s submission alone tells us little about whether the correction worked. The next report started from the revised template gives us a chance to find out.
+In GitHub Next’s link checker, [scheduled run 174](https://github.com/githubnext/agentics/actions/runs/37889417066) produced [PR 394](https://github.com/githubnext/agentics/pull/394/files). The merged change updated paths at three locations and kept the domain. [Run 175](https://github.com/githubnext/agentics/actions/runs/38209175601) started from that merge. Its [PR 399](https://github.com/githubnext/agentics/pull/399) described earlier proposals as unmerged, including the October 9 attempt. The new patch kept the revised paths and changed only the domain. It closed without merging. Both runs reported success.
+
+Score the execution, the proposed change, its acceptance and what survived into the next attempt separately. Comparing the files shows which work carried forward even when the next report gets the history wrong.
 
 ## Who supplied the answer first?
 
