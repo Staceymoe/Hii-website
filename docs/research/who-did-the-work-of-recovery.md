@@ -136,6 +136,8 @@ All five proposals were still open when [run 174](https://github.com/githubnext/
 
 A return can also improve the test. [DeepNeuron’s follow-up](https://github.com/DeepNeuron/open-recursion/pull/281) added a case where both the visible total and latest result stayed unchanged after another job. Could the system safely reuse its saved history? Hii tried all 81 combinations of three job statuses and a retry status, with search counts of 1, 0, 0 and 1 respectively. In 27 combinations both visible values stayed the same when the third job arrived. Reusing the older history gave the wrong result after retrying the latest job in four of those 27. Saving fresh history matched full replay throughout.
 
+**What if every job costs something?** In a separate [local checkpoint test](https://github.com/DeepNeuron/open-recursion/blob/28e897e6e2659bdc1920889d244a85857bdde8f8/playground/parallax/live/retry_restart.py), start with two successful jobs that used one search each. Replace both with one successful job that used two searches. The summary still says “completed, two searches.” Restart, then retry the latest job and let it fail after one more search. The fresh record says “failed, three searches.” Restoring the old record says “partial, three searches” because it still counts a success that the replacement removed. A useful recovery question is *which earlier work still counts?*
+
 For each return, ask what changed, what evidence the next attempt used, and what survived. A new test that catches a previously invisible error counts as progress even when the original question stays the same.
 
 ### When should the next attempt change course?
