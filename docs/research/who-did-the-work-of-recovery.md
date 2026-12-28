@@ -121,6 +121,14 @@ A return can also improve the test. [DeepNeuron’s follow-up](https://github.co
 
 For each return, ask what changed, what evidence the next attempt used, and what survived. A new test that catches a previously invisible error counts as progress even when the original question stays the same.
 
+### When should the next attempt change course?
+
+In [TUnit 2765](https://github.com/thomhurst/TUnit/pull/2765/commits), the final ten commits alternated between two versions of the entire repository. The [only difference](https://github.com/thomhurst/TUnit/commit/10a6e54b40cbd60f73548b826ebdceb31af5650a) was a test snapshot’s line number, 66 or 67. Ten different check IDs appeared in the preceding requests. The project later [removed the workflow](https://github.com/thomhurst/TUnit/commit/73923657c380caa0de3d828dcc9e0b500ba21b3d).
+
+We tested a simple signal across 219 commits in a convenience sample of 15 TUnit pull requests. Compare the Git tree IDs of four consecutive commits, each directly following its parent. Flag A → B → A → B when A and B differ. Only 2765 and [2800](https://github.com/thomhurst/TUnit/pull/2800/commits) matched. Requiring five alternating commits missed 2800. The other cases were 2718, 2722, 2728, 2863, 2898, 2899, 2907, 2908, 2909, 2912, 2917, 2925 and 2926.
+
+At the first flag, check whether the test environment, instructions or evidence changed before trying the same repair again. Record what prompted the next decision. Alternating versions can be deliberate experiments. The pattern alone cannot tell us who was working or how much attention it took.
+
 ## Who supplied the answer first?
 
 A [Wechaty pilot](https://github.com/wechaty/wechaty/issues/3728#issuecomment-8130284317) reported that a fresh session used an earlier lesson when prompted. Its [follow-up discussion](https://github.com/wechaty/wechaty/issues/3728#issuecomment-8130637269) raised a question that applies here. What if the person volunteers the answer before the system makes its first decision?
