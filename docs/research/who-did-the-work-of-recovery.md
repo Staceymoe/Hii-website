@@ -26,6 +26,14 @@ A conversation alone may miss silent monitoring. Mark unobserved time as unknown
 
 Even recording when the request became available would leave the first and third cases indistinguishable. With consent, collect brief estimates of active checking and review separately. Monitoring can overlap machine work, so adding those minutes to elapsed time would count part of the wait twice.
 
+### When did the task go over its estimate?
+
+A developer budgets 60 minutes, submits a change after 50 and spends 25 more responding to review. Stopping the clock at submission turns a 15-minute overrun into an apparent 10-minute saving.
+
+We compared each task with the developer’s advance estimate for its assigned condition, pooling tasks with and without AI access. Among tasks at or below that estimate after initial implementation, **14 of 119** went over after review changes in [METR’s early 2025 data](https://github.com/METR/Measuring-Early-2025-AI-on-Exp-OSS-Devs/blob/7ff2d7670235f531dff77eff58355bd77392f396/data_complete.csv) and **43 of 388** in the [later data](https://github.com/METR/Measuring-Late-2025-AI-on-OSS-Devs/blob/55f007216a26493f0a9b7650ab3191cad7fb9e7f/data.csv). Four and eighteen respectively ended at least 30 minutes over.
+
+The early analysis used 230 tasks with recorded follow-up. The later one used 827 completed tasks with positive total time and a positive estimate without AI. Estimates are planning benchmarks. The records capture developers’ revisions after review and leave reviewers’ own time unknown. This comparison cannot tell us whether AI caused the overruns. [METR describes selection and timing limitations](https://metr.org/blog/2026-02-24-uplift-update/).
+
 ## Who restarted the task?
 
 [Spawn’s reporting rules](https://github.com/thinkseek/spawn/blob/d3c6ebd313e2c4bad67723f7bf52a932bb2d4cb2/docs/api.md) count accepted tasks with no recorded human intervention as autonomous. They also count interventions whose actor is unknown. Those categories can overlap.
