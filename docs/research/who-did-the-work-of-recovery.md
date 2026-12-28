@@ -43,10 +43,18 @@ Suppose an editor reminds the system to remove an expired exception. Save the fi
 These examples are fictional. All three end with a verified report.
 
 1. A person adds a new research question while the report is running. The original task finishes independently. Count a change in scope. There is no observed restart.
-2. A person returns to find the report stalled. They repeat the existing instruction and the job resumes. Record a human restart. If the logs cannot establish whether the prompt triggered the restart, mark causality unknown.
+2. A person returns to find the report stalled. They repeat the existing instruction and the job resumes. Record an attempted human restart. If the logs cannot establish whether the prompt triggered recovery, mark causality unknown.
 3. The system requests permission to disclose confidential material. The person declines and selects a public source. Record a necessary judgment. A system that skips this check fails the authorization criterion even if it finishes faster.
 
 Have two readers classify episodes independently before comparing their answers. Permit multiple labels when one exchange serves several purposes. Preserve disagreements and the evidence needed to resolve them.
+
+## Did ordinary conversation help the work resume?
+
+Record what the person intended, what information they supplied and what event caused the system to try again. A question about another subject can change the timing without supplying any missing instructions.
+
+In a local replay of [Sutando’s task watcher](https://github.com/sonichi/sutando/blob/286287648b2bf0708d104f81354deced5068f366/src/agent/claude/task-watch-mod/hooks/register.ts#L1138-L1194), the first submission never returned. A second task arrived 45 seconds later. With no intervening turn, the watcher resubmitted at 600 seconds. A five-second turn starting at second 45 moved that retry to second 80. An unrelated question and an explicit request to resume produced the same timing. We used the project’s simulated clock and host. These times measure retry attempts in that fixture. They tell us nothing about how long a person waited in a live session.
+
+Where safe, replay the same interruption with silence, an unrelated turn and a direct reminder. If ordinary interaction accelerated recovery, report that separately from deliberate rescue. Count time spent on the person’s own unrelated work separately from time spent supervising the system.
 
 ## Test the claim
 
