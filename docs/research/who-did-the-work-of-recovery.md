@@ -20,6 +20,12 @@ For each interruption, record these observations separately.
 
 A conversation alone may miss silent monitoring. Mark unobserved time as unknown. Do not infer it from gaps between messages.
 
+### How much of the wait was human work?
+
+[Inspect records the decision after the approver returns](https://github.com/METR/inspect_ai/blob/67e16d86f8ab4673504dbc39c439cb7d677bdaa8/src/inspect_ai/approval/_call.py#L39-L49). Try three ten-minute timelines with the same final decision. In the first, automation takes nine minutes, the request sits for 30 seconds and a person reviews it for 30 seconds. In the second, automation takes 30 seconds, the request sits for 30 seconds and review takes nine minutes. In the third, repeat the first timeline with 90 seconds of active monitoring during automation. Human attention totals 30 seconds, nine minutes and two minutes respectively.
+
+Even recording when the request became available would leave the first and third cases indistinguishable. With consent, collect brief estimates of active checking and review separately. Monitoring can overlap machine work, so adding those minutes to elapsed time would count part of the wait twice.
+
 ## Who restarted the task?
 
 [Spawn’s reporting rules](https://github.com/thinkseek/spawn/blob/d3c6ebd313e2c4bad67723f7bf52a932bb2d4cb2/docs/api.md) count accepted tasks with no recorded human intervention as autonomous. They also count interventions whose actor is unknown. Those categories can overlap.
