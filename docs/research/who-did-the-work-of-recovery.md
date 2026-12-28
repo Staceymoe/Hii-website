@@ -20,6 +20,14 @@ For each interruption, record these observations separately.
 
 A conversation alone may miss silent monitoring. Mark unobserved time as unknown. Do not infer it from gaps between messages.
 
+## Who restarted the task?
+
+[Spawn’s reporting rules](https://github.com/thinkseek/spawn/blob/d3c6ebd313e2c4bad67723f7bf52a932bb2d4cb2/docs/api.md) count accepted tasks with no recorded human intervention as autonomous. They also count interventions whose actor is unknown. Those categories can overlap.
+
+Try two tasks. One succeeds and the other fails. A single restart has no recorded actor. Assign that restart to the failed task, then repeat with it assigned to the successful task. Both reports show one autonomous success and one task with an unidentified intervention. Only the second case leaves us wondering who restarted the successful task.
+
+Keep the restart linked to its task. For accepted work, report how many tasks had known human help, how many had an unidentified intervention but no known human help, and how many had neither recorded. Note any gaps in observation, including work done outside the system.
+
 ## What could the person verify at the deadline?
 
 A report reaches its destination at 3:58 p.m. The sender sees no receipt by the 4 p.m. deadline and spends eight minutes checking. At 4:12 p.m. a delayed receipt confirms the original delivery time. The report arrived on time. The sender still had good reason to check, and the eight minutes still count.
