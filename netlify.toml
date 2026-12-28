@@ -50,3 +50,7 @@
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
     Content-Security-Policy = "frame-ancestors 'self'"
+
+# Only this draft PR preview. Reuse already-published video streams.
+[context.deploy-preview]
+  command = """if [ "$REVIEW_ID" = 39 ]; then pnpm build && cp observatory-preview.html _site/index.html && echo '/media/* https://hii.earth/media/:splat 302' >> _site/_redirects; else bash scripts/build-hii-front-door-restart.sh && pnpm build; fi"""
