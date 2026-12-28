@@ -235,6 +235,14 @@ We tried to identify repeated checks by looking for three consecutive entries on
 [Pu and colleagues](https://arxiv.org/abs/2610.27170) tested a side conversation that let people explore ideas without redirecting the working agent. In a 16-person study, time on other browser tabs fell from 35% to 13% of the wait. Participants reported less distraction and higher mental demand. The researchers paired interaction logs with participants’ accounts. One participant described using a phone while keeping the agent visible. A visible tab alone tells us little about whether someone felt free to leave.
 
 
+### What if the reviewer leaves every word alone?
+
+[DivEMT](https://aclanthology.org/2022.emnlp-main.532/) recorded 18 professional translators working in six languages. Hii compared the machine draft and submitted text in the [main dataset](https://huggingface.co/datasets/GroNLP/divemt/blob/9abd1d1cea118ad7a9946e7f1f5a1a29c2a01762/main.tsv) after applying the [authors’ 17 item exclusions](https://github.com/gsarti/divemt/blob/934c4106001adeaa982a882d063f33ce0a398217/notebooks/analysis.ipynb).
+
+In 471 of 4,956 post-editing records, the two strings matched exactly. Median recorded editing time for those 471 was 11 seconds. Even the 266 with zero recorded keystrokes had a median of 9.3 seconds. These are segment times, which can include pauses. They cannot tell us how closely someone read the text.
+
+For a review that ends with no changes, record the decision and any observed effort separately. Leave unmeasured attention unknown.
+
 ### Can a review change the work without a reply?
 
 In [GitHub’s MCP server](https://github.com/github/github-mcp-server), we took the first 12 distinct pull requests in the repository’s inline review comments ordered by ascending comment ID (14, 15, 17, 16, 23, 25, 26, 28, 32, 35, 36, 43). We fetched each request’s full inline comments and formal reviews separately. Copilot wrote 12 of 16 inline comments. Nine requests had no human inline comment. All 12 had an approval from a separate user account.
