@@ -122,6 +122,14 @@ We replayed [Pi-Remote’s delivery tracker](https://github.com/Xpropel/Pi-Remot
 
 We also withheld B entirely. The longer delay still produced both confirmations. A final count would miss the error. Check what evidence the person had **when they stopped monitoring**. Record any time they later spent finding or repeating missing work. This [simulation](https://github.com/Xpropel/Pi-Remote/issues/9) measures neither how often this happens in use nor whether either task was completed.
 
+### Could a valid receipt hide a duplicate refund?
+
+In [Agent Crashtest experiment 006b](https://github.com/munendra07-tech/agent-crashtest/blob/b882218ae4bb8169357cbef4cc1b5bdd3786b470/docs/experiments/006b-failing-lookup-results.md), a simulated refund succeeded before the tool reported an error. Sonnet 5.5 checked the refund history. When that check returned the true history or an explicit error, none of 150 trials produced a second refund. When a failed check returned an empty list, all 50 trials produced two.
+
+Hii’s AI-assisted reanalysis matched [trial records](https://github.com/munendra07-tech/agent-crashtest/blob/b882218ae4bb8169357cbef4cc1b5bdd3786b470/results/model_retry_006b/20261210T235525Z.json) to [database rows](https://github.com/munendra07-tech/agent-crashtest/blob/b882218ae4bb8169357cbef4cc1b5bdd3786b470/results/model_retry_006b/20261211-sink-export.json) by order ID. In all 50 duplicate cases, the final answer included the second refund ID and omitted the first. The median gap between the two database timestamps was 3.14 seconds. In 47 cases it was under five seconds. These are intervals between recorded writes in one experiment. The study did not measure human response time.
+
+**Check by order ID.** Looking up the receipt the agent supplied would verify a real refund while missing the other one. Before retrying, distinguish a successful search that found nothing from a search that failed. Record who had to discover the difference.
+
 ## Did the same problem come back?
 
 Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
