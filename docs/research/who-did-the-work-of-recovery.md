@@ -26,6 +26,12 @@ Keep the original instruction and the revision. Record who authorized the change
 
 For example, an editor asks for an appendix, then withdraws it before publication. Check the published version. If the draft still contains the appendix but the published report omits it, the final result meets the revised requirement. If the editor changed course after publication, assess the original release under the earlier instruction and track the correction separately.
 
+## Did the same problem come back?
+
+Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
+
+Suppose two editors start from the same outdated template. One corrects it on Monday. The other submits an older copy on Tuesday. Both may need help, but Tuesday’s submission alone tells us little about whether the correction worked. The next report started from the revised template gives us a chance to find out.
+
 ## Try coding three examples
 
 These examples are fictional. All three end with a verified report.
