@@ -15,10 +15,16 @@ For each interruption, record these observations separately.
 | Detection | Who first noticed the problem and what evidence showed it? |
 | Intervention | Who restored context, restarted the work or corrected an error? Mark any required approval separately. |
 | Attention | Record active minutes spent checking, prompting, redoing and verifying. Record elapsed delay separately. Ask about frustration separately if the participant agrees. |
-| Outcome | Check the result against the original criteria. Keep partial, failed and unverified results visible. |
+| Outcome | Check the result against the criteria in force when the action occurred. Keep partial, failed and unverified results visible. |
 | Recurrence | At the next comparable attempt, did the same problem return? Who handled it this time? |
 
 A conversation alone may miss silent monitoring. Mark unobserved time as unknown. Do not infer it from gaps between messages.
+
+## When a decision changes
+
+Keep the original instruction and the revision. Record who authorized the change, when it took effect and which part of the work it affected. Track separately when the update entered the queue, when it reached the person or system doing the work and what the finished result shows. If the evidence stops at delivery, mark application unknown.
+
+For example, an editor asks for an appendix, then withdraws it before publication. Check the published version. If the draft still contains the appendix but the published report omits it, the final result meets the revised requirement. If the editor changed course after publication, assess the original release under the earlier instruction and track the correction separately.
 
 ## Try coding three examples
 
