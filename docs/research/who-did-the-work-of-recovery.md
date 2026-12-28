@@ -38,6 +38,14 @@ Decide in advance what matters for this task. A draft may need only the latest a
 
 The exercise adapts the forward, reverse and repeated forward moves in [Cohesive’s broker delivery test](https://github.com/cohesivesystems/cohesive-evals/pull/97). Hii added the changes in arrival order.
 
+## Which attempt produced the answer?
+
+An editor approves Monday’s report. Tuesday’s review fails before the editor replies. A notice correctly identifies Tuesday’s failure and quotes the last available answer, “Approved.” A reader could easily apply Monday’s approval to Tuesday’s report.
+
+Check which attempt ended, which version the quoted answer covers and what the recipient did next. If you can verify only the first, leave Tuesday’s approval unresolved. Record who had to trace the answer back to its source and how long that took.
+
+Test the reverse error too. While the review is pending, ask an unrelated question. Try one reply that answers only that question and another that also delivers the review. Does the system keep the review pending in the first case and close it in the second? A conversation timestamp alone cannot distinguish them.
+
 ## Did the same problem come back?
 
 Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
