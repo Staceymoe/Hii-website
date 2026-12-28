@@ -26,6 +26,8 @@ Keep the original instruction and the revision. Record who authorized the change
 
 For example, an editor asks for an appendix, then withdraws it before publication. Check the published version. If the draft still contains the appendix but the published report omits it, the final result meets the revised requirement. If the editor changed course after publication, assess the original release under the earlier instruction and track the correction separately.
 
+**Check each part of a request again after a revision conflict.** Suppose an editor asks for an appendix and a shorter summary. The appendix is already present, so the assistant shortens the summary. Meanwhile, a second editor removes the appendix. When the first save fails because the report changed, the assistant retries only the summary edit. The save succeeds. Record the summary as complete and the appendix as unresolved until you know whose instruction governs. Check who noticed the omission and how much work it took to settle it. A receipt for the earlier appendix establishes what happened then. It cannot tell you what belongs in the report now.
+
 ### Could the right result hide a missed correction?
 
 An editor gives three instructions about the appendix. **Include it (1), withdraw it (2), then restore it (3).** After the withdrawal, a delayed copy of instruction 1 arrives just before instruction 3. The report ends up correct. Which message caused the restoration? Check the revision history. If the old request triggered the change, the team acted before it had renewed permission. Even counting three edits would miss that error.
