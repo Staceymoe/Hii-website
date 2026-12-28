@@ -105,6 +105,10 @@ Try a timing check. Four services failed at noon. At 2 p.m. a report shows four 
 
 Test the reverse error too. While the review is pending, ask an unrelated question. Try one reply that answers only that question and another that also delivers the review. Does the system keep the review pending in the first case and close it in the second? A conversation timestamp alone cannot distinguish them.
 
+Check the first words as well as the final answer. We simulated two requests on one client using isolated JavaScript adapted from [PraisonAI’s TypeScript client](https://github.com/MervinPraison/PraisonAI/blob/8cb5d74dd16c495f4f0c7bb777b7c2ad650deea9/src/praisonai-ts/src/gateway/client.ts#L299-L320). After reconnecting, A received a [duplicate acknowledgment](https://github.com/MervinPraison/PraisonAI/pull/7078) and no final answer. We then sent B. When B’s text arrived [without a request ID](https://github.com/MervinPraison/PraisonAI/blob/8cb5d74dd16c495f4f0c7bb777b7c2ad650deea9/src/praisonai-bot/praisonai_bot/gateway/server.py#L6897-L6906), the client sent it to A’s callback. B still received its correct final answer. Adding B’s ID to the streamed text fixed the routing. A remained pending in both trials.
+
+We used simulated messages and did not test a live interface. In a study with people, record which words each person saw before acting and who had to notice that A was still unanswered.
+
 ### When did the second confirmation appear?
 
 Queue two requests with identical text and distinct IDs, A and B. Pause after the first message ends. Which requests does the system say arrived?
