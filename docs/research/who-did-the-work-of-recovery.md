@@ -15,6 +15,7 @@ For each interruption, record these observations separately.
 | Detection | Who first noticed the problem and what evidence showed it? |
 | Intervention | Who restored context, restarted the work or corrected an error? Mark any required approval separately. |
 | Attention | Record active minutes spent checking, prompting, redoing and verifying. Record elapsed delay separately. Ask about frustration separately if the participant agrees. |
+| Search coverage | Which sources returned matches, returned none, failed or went unchecked? Did a retry cover fewer sources than the original request? |
 | Outcome | Check the result against the criteria in force when the action occurred. Keep partial, failed and unverified results visible. |
 | Recurrence | At the next comparable attempt, did the same problem return? Who handled it this time? |
 
@@ -191,6 +192,10 @@ Where safe, replay the same interruption with silence, an unrelated turn and a d
 ## Test the claim
 
 Compare matched tasks with and without AI assistance, alternating the order across participants. Hold the deadline, permissions and quality standard constant. Ask a reviewer who cannot see the condition to assess the outputs. Report verified completions per attempt, human minutes per attempt including failures, and how often a prior correction had to be repeated. Include work shifted to colleagues. Report system costs separately when available.
+
+Keep the search attempts fixed and change how the agent groups them. In an isolated [news search test](https://github.com/ZhuLinsen/daily_stock_analysis/blob/1ebe2959716f6d8fa70404596a36e7ad9b82b232/src/search_service.py#L4554-L4570), source A failed and source B returned no matches. With both sources inside one tool call, the report said it used no news evidence. With separate calls, the [reporting code](https://github.com/ZhuLinsen/daily_stock_analysis/blob/1ebe2959716f6d8fa70404596a36e7ad9b82b232/src/services/empty_news.py#L133-L141) said the search failed. We used simulated responses and extracted Python functions, including the [evidence accumulator](https://github.com/ZhuLinsen/daily_stock_analysis/blob/1ebe2959716f6d8fa70404596a36e7ad9b82b232/src/agent/news_evidence.py#L230-L246). We did not run the full application.
+
+Ask a reviewer which source needs another check. The wording “A was unavailable. B returned no matches” lets them retry A alone. Count the time spent reconstructing that distinction when the report omits it.
 
 Before a wait, ask what the person wants to do next. They might want to keep thinking alongside the agent, switch tasks or leave for a walk. Afterward, ask whether they could do that, what brought them back and what they had to reconstruct. Separate a return by choice from a required decision or a check prompted by uncertainty. A person who wanted to leave and kept checking could look just as engaged as someone who chose to stay.
 
