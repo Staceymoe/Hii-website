@@ -54,6 +54,10 @@ Decide in advance what matters for this task. A draft may need only the latest a
 
 The exercise adapts the forward, reverse and repeated forward moves in [Cohesive’s broker delivery test](https://github.com/cohesivesystems/cohesive-evals/pull/97). Hii added the changes in arrival order.
 
+[DeepNeuron’s restart experiment](https://github.com/DeepNeuron/open-recursion/pull/281) tested a related failure. Imagine two successful jobs. After a restart, a retry of the second job fails. A system that saved only the combined result can report total failure even though the first job succeeded. Add a third successful job and both records now say “partial.” A final check misses the mistake.
+
+Hii reproduced the status counts in JavaScript. Across 17,496 constructed schedules, saving only the combined result gave a wrong status in 2,400. In 480 of those, the final status was correct. Saving the earlier jobs’ combined result alongside the latest job matched every step when both fields were current and only the latest job could be retried. These counts describe the test design. They cannot tell us how often a person had to intervene.
+
 ## Which attempt produced the answer?
 
 An editor approves Monday’s report. Tuesday’s review fails before the editor replies. A notice correctly identifies Tuesday’s failure and quotes the last available answer, “Approved.” A reader could easily apply Monday’s approval to Tuesday’s report.
