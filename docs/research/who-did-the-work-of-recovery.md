@@ -26,6 +26,16 @@ Keep the original instruction and the revision. Record who authorized the change
 
 For example, an editor asks for an appendix, then withdraws it before publication. Check the published version. If the draft still contains the appendix but the published report omits it, the final result meets the revised requirement. If the editor changed course after publication, assess the original release under the earlier instruction and track the correction separately.
 
+### Could the right result hide a missed correction?
+
+An editor gives three instructions about the appendix. **Include it (1), withdraw it (2), then restore it (3).** After the withdrawal, a delayed copy of instruction 1 arrives just before instruction 3. The report ends up correct. Which message caused the restoration? Check the revision history. If the old request triggered the change, the team acted before it had renewed permission. Even counting three edits would miss that error.
+
+Try a second test. Deliver the three instructions in all six possible orders. In a small simulation, applying each instruction once in arrival order gave the right final draft in four orders. Keeping only the newest revision seen so far gave the right final draft in all six. Both reproduced the full sequence of decisions in only one order. These counts describe the exercise, not workplace error rates.
+
+Decide in advance what matters for this task. A draft may need only the latest authorized text. An audit needs the history of decisions, including any gaps. Reconstruct that history separately so an obsolete instruction cannot trigger a fresh publication. If a revision is missing, record who noticed, who recovered it and whether anyone had to repeat a decision.
+
+The exercise adapts the forward, reverse and repeated forward moves in [Cohesive’s broker delivery test](https://github.com/cohesivesystems/cohesive-evals/pull/97). Hii added the changes in arrival order.
+
 ## Did the same problem come back?
 
 Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
