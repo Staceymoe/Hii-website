@@ -73,6 +73,14 @@ For example, an editor asks for an appendix, then withdraws it before publicatio
 
 **Check each part of a request again after a revision conflict.** Suppose an editor asks for an appendix and a shorter summary. The appendix is already present, so the assistant shortens the summary. Meanwhile, a second editor removes the appendix. When the first save fails because the report changed, the assistant retries only the summary edit. The save succeeds. Record the summary as complete and the appendix as unresolved until you know whose instruction governs. Check who noticed the omission and how much work it took to settle it. A receipt for the earlier appendix establishes what happened then. It cannot tell you what belongs in the report now.
 
+### Would the instruction survive a restart?
+
+A person presses Stop, sees a paused queue and leaves. No one checks again. Record zero observed interventions. Leave the outcome unverified until a separate check shows whether the pause survived. Count the researcher’s test time separately from the participant’s work.
+
+We tested the [pause logic](https://github.com/openclaw/openclaw/blob/eb9f63ac52e0b7bbfd25d4a72ad6be05870512a4/ui/src/pages/chat/chat-queue-pause.ts) and [Stop handler](https://github.com/openclaw/openclaw/blob/eb9f63ac52e0b7bbfd25d4a72ad6be05870512a4/ui/src/pages/chat/run-lifecycle.ts) from an OpenClaw draft in isolation. We crossed a successful or failed save with three simulated Stop responses — success, ordinary failure and state contention. One unsent message stayed paused in memory in all six cases. After clearing the in-memory hold and restoring the stored row, the queue could select it in all three failed-save cases, including the one where Stop succeeded. It stayed paused in all three successful saves. We held other eligibility checks open. We did not run a browser or send a message.
+
+For a field study, sample apparently uneventful handoffs as well as reported failures. With permission, compare the requested action, what the person saw and what a fresh session can recover. Use an inert test queue for any replay. Report how many handoffs you could check and how many failed that check. Otherwise a drop in reported problems could simply mean fewer people noticed.
+
 ### Could the right result hide a missed correction?
 
 An editor gives three instructions about the appendix. **Include it (1), withdraw it (2), then restore it (3).** After the withdrawal, a delayed copy of instruction 1 arrives just before instruction 3. The report ends up correct. Which message caused the restoration? Check the revision history. If the old request triggered the change, the team acted before it had renewed permission. Even counting three edits would miss that error.
@@ -148,6 +156,8 @@ If apparent gains disappear after checking and rework are counted, the claim of 
 ## Why the distinction matters
 
 [Human–AI Collaboration at Scale](https://arxiv.org/html/2611.09902v1) describes 249,834 consumer Claude.ai conversations sampled in April and May 2026. In 78.7% of conversations classified as containing friction, users attempted active recovery. The study also classified how productive those exchanges appeared. Neither measure tells us how many minutes the person spent monitoring a job outside the chat. The sample excludes Claude Code and Cowork. Applying these questions to continuing agent work requires a separate test.
+
+[METR’s early 2025 study, Appendix C.1.4](https://arxiv.org/pdf/2507.09089#page=20), estimates that developers spent about 9% of their time reviewing and cleaning AI output when AI was allowed, based on 44 issues with labeled recordings. Routine review can catch errors before they cost anyone else time. To estimate the extra work caused by a failure, compare review time on similar tasks and include any repair passed to the next person.
 
 [Chou and colleagues](https://arxiv.org/abs/2610.33588) observed 11 developers at work. Hii reproduced their 33.4% average from the [public activity sequences](https://github.com/hank0982/DevsAsAIAgentsManagers/blob/eed3caf84ec1485c28305cd283f1336f27ceb90a/index.html). Following the visualization, we summed positive durations within each participant, calculated each category’s share and averaged those shares equally. Prompting accounted for 11.35% and checking AI responses for 22.08%. The [codebook](https://github.com/hank0982/DevsAsAIAgentsManagers/blob/eed3caf84ec1485c28305cd283f1336f27ceb90a/Data%20%26%20Codebook/activity-codebook.md) includes monitoring progress and inspecting finished work in the same category.
 
