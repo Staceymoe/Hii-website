@@ -138,6 +138,10 @@ A return can also improve the test. [DeepNeuron’s follow-up](https://github.co
 
 **What if every job costs something?** In a separate [local checkpoint test](https://github.com/DeepNeuron/open-recursion/blob/28e897e6e2659bdc1920889d244a85857bdde8f8/playground/parallax/live/retry_restart.py), start with two successful jobs that used one search each. Replace both with one successful job that used two searches. The summary still says “completed, two searches.” Restart, then retry the latest job and let it fail after one more search. The fresh record says “failed, three searches.” Restoring the old record says “partial, three searches” because it still counts a success that the replacement removed. A useful recovery question is *which earlier work still counts?*
 
+**Did the action happen twice?** In our [LangGraph test](https://github.com/langchain-ai/langgraph/issues/10345#issuecomment-8153831354), two branches ran together. One finished while the other paused for input. Moving the checkpoint clock back one millisecond across processes made the finished branch run again on resume. Both the control and the replay returned “ok.”
+
+Count requests, executions and lasting changes separately. In a follow-up, the action was a SQLite insert with a unique request ID. The repeated execution left one row. A second request with identical content and a new ID added another row. This check protects the insert itself. If the action were sending a message, a local row alone could not tell us how many messages arrived.
+
 For each return, ask what changed, what evidence the next attempt used, and what survived. A new test that catches a previously invisible error counts as progress even when the original question stays the same.
 
 ### When should the next attempt change course?
