@@ -188,6 +188,21 @@ If apparent gains disappear after checking and rework are counted, the claim of 
 
 [METR’s early 2025 study, Appendix C.1.4](https://arxiv.org/pdf/2507.09089#page=20), estimates that developers spent about 9% of their time reviewing and cleaning AI output when AI was allowed, based on 44 issues with labeled recordings. Routine review can catch errors before they cost anyone else time. To estimate the extra work caused by a failure, compare review time on similar tasks and include any repair passed to the next person.
 
+### What did the person come back to do?
+
+A person accepts a suggestion, checks it and leaves it unchanged. Count the time spent checking. An edit and the reason for it each need separate evidence.
+
+[Mozannar and colleagues](https://www.erichorvitz.com/Reading_between_the_lines_CHI_2024.pdf#page=10) report editing rates of 18% and 53% for accepted Copilot suggestions. Hii reproduced both numbers from the [released activity labels](https://github.com/microsoft/coderec_programming_states/tree/f24f92e35d44be902d04c559d36f8837be1bd523/data). The [Section 6 notebook](https://github.com/microsoft/coderec_programming_states/blob/f24f92e35d44be902d04c559d36f8837be1bd523/between_the_lines/user_study_analysis/section6.ipynb) counts an edit after prior verification, but counts verification after deferral. We applied the same rules to both groups.
+
+| Activity at acceptance | Next activity was verification | Next activity was editing | Editing immediately or after verification |
+| --- | ---: | ---: | ---: |
+| Verifying the suggestion | 41/216 | 39/216 (18.1%) | 44/216 (20.4%) |
+| Deferring review | 33/62 (53.2%) | 8/62 (12.9%) | 12/62 (19.4%) |
+
+Within each of 21 sessions, we removed unknown labels and counted acceptances with a following observation. For the last column, we allowed consecutive verification steps before editing the last suggestion. We stopped at another acceptance, any other activity or session end. These are repeated observations from a small study. They cannot establish whether delaying review causes extra work or whether an edit fixes an error.
+
+### What does a return to the screen tell us?
+
 [Chou and colleagues](https://arxiv.org/abs/2610.33588) observed 11 developers at work. Hii reproduced their 33.4% average from the [public activity sequences](https://github.com/hank0982/DevsAsAIAgentsManagers/blob/eed3caf84ec1485c28305cd283f1336f27ceb90a/index.html). Following the visualization, we summed positive durations within each participant, calculated each category’s share and averaged those shares equally. Prompting accounted for 11.35% and checking AI responses for 22.08%. The [codebook](https://github.com/hank0982/DevsAsAIAgentsManagers/blob/eed3caf84ec1485c28305cd283f1336f27ceb90a/Data%20%26%20Codebook/activity-codebook.md) includes monitoring progress and inspecting finished work in the same category.
 
 We tried to identify repeated checks by looking for three consecutive entries on one identified task — check AI, unknown or waiting, check AI. We found zero matches with all rows retained and one after dropping rows without positive duration. Neither count establishes a stall. A useful follow-up would ask what prompted the return, whether anything had changed and whether the person could leave again without taking action.
