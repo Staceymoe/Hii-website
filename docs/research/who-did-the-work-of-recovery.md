@@ -105,6 +105,19 @@ Try a timing check. Four services failed at noon. At 2 p.m. a report shows four 
 
 Test the reverse error too. While the review is pending, ask an unrelated question. Try one reply that answers only that question and another that also delivers the review. Does the system keep the review pending in the first case and close it in the second? A conversation timestamp alone cannot distinguish them.
 
+### When did the second confirmation appear?
+
+Queue two requests with identical text and distinct IDs, A and B. Pause after the first message ends. Which requests does the system say arrived?
+
+We replayed [Pi-Remote’s delivery tracker](https://github.com/Xpropel/Pi-Remote/blob/48c145acb0511e1bfb76b477a926e9e78d72a906/extension/src/bridge-queue.ts#L240-L276) in isolated JavaScript with a simulated clock and simple equality checks for identical text. We varied the delay between the first message’s start and end events.
+
+| Delay | Confirmed before B began | Confirmed after B ended |
+| --- | --- | --- |
+| 15 seconds | A | A and B |
+| 15 seconds plus 1 millisecond | A and B | A and B |
+
+We also withheld B entirely. The longer delay still produced both confirmations. A final count would miss the error. Check what evidence the person had **when they stopped monitoring**. Record any time they later spent finding or repeating missing work. This [simulation](https://github.com/Xpropel/Pi-Remote/issues/9) measures neither how often this happens in use nor whether either task was completed.
+
 ## Did the same problem come back?
 
 Count every correction that cost someone time. To measure whether a fix held, count only later attempts that could have used it. Check which instructions, files or tests were available at the point of decision. Record overlapping work separately. If access is unclear, mark it unknown and report how many attempts you excluded.
