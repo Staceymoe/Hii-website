@@ -100,6 +100,8 @@ Record what the person intended, what information they supplied and what event c
 
 In a local replay of [Sutando’s task watcher](https://github.com/sonichi/sutando/blob/286287648b2bf0708d104f81354deced5068f366/src/agent/claude/task-watch-mod/hooks/register.ts#L1138-L1194), the first submission never returned. A second task arrived 45 seconds later. With no intervening turn, the watcher resubmitted at 600 seconds. A five-second turn starting at second 45 moved that retry to second 80. An unrelated question and an explicit request to resume produced the same timing. We used the project’s simulated clock and host. These times measure retry attempts in that fixture. They tell us nothing about how long a person waited in a live session.
 
+Vary the client separately from the person. In a replay of [Dojo’s two-job screen](https://github.com/jataware/dojo/blob/a1a91446e52b2825759e17f30a518f4aecc6a3ad/ui/client/datasets/RunJobs.js#L79-L130), we ran the scheduling code with a simulated clock and two one-second jobs in a mock queue. With nobody watching, the open page started job B after 1.5 seconds. Delaying the first timer until second 60 delayed B until then. Closing the page before the timer left B unrequested. Mounting the screen afresh at second two requested A again with a forced restart. A running browser can supply something that looks like human supervision in a request log.
+
 Where safe, replay the same interruption with silence, an unrelated turn and a direct reminder. If ordinary interaction accelerated recovery, report that separately from deliberate rescue. Count time spent on the person’s own unrelated work separately from time spent supervising the system.
 
 ## Test the claim
