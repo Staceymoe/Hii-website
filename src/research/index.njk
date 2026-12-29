@@ -162,12 +162,13 @@ permalink: /research/index.html
 
   <div class="study-record-grid">
     <article class="study-record-card">
-      <p class="eyebrow">{{ paper.version }}</p>
+      <p class="eyebrow">{{ paper.version }} · {{ paper.releaseDate }}</p>
       <h3>{{ paper.title }}</h3>
       <p class="study-record-status">{{ paper.status.display }}</p>
       <p>{{ paper.summary }}</p>
       <p class="study-record-boundary">A conceptual and methods proposal. It does not report formal case findings or establish machine consciousness, personhood, or autonomous continuity.</p>
       <a class="text-link" href="{{ paper.href }}">Read the working paper <span aria-hidden="true">↗</span></a>
+      <a class="text-link" href="{{ paper.pdfHref }}" target="_blank" rel="noopener">Open released PDF <span aria-hidden="true">↗</span></a>
     </article>
 
     <article class="study-record-card">

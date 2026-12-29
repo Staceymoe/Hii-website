@@ -48,30 +48,42 @@ pageScript: /assets/js/relate-hero.js
   <div class="relate-provenance-copy">
     <p class="eyebrow">Longitudinal case · Provenance</p>
     <h2 id="relate-provenance-heading">An unusually rich, multi-modal, preserved history.</h2>
-    <p>The research question emerged from an 18+ month preserved human-AI interaction history spanning conversations, voice and text, screenshots and recordings, model and product transitions, research artifacts, rupture and repair documentation, and continuity infrastructure.</p>
+    <p>The research question emerged from a human-AI interaction history preserved since January 2025 spanning conversations, voice and text, screenshots and recordings, model and product transitions, research artifacts, rupture and repair documentation, and continuity infrastructure.</p>
     <p class="relate-provenance-boundary">
       <span>The archive is the origin of the research program.</span>
       <strong>It is not proof of the hypothesis.</strong>
     </p>
   </div>
-  <figure class="relate-provenance-visual">
-    <div class="relate-provenance-stage">
-      <div class="relate-provenance-callouts" aria-hidden="true">
-        <img src="/assets/media/relate/longitudinal-provenance-callouts.png" width="5250" height="2953" alt="" decoding="async">
+  <figure class="relate-provenance-visual relate-archive-evidence">
+    <div class="archive-evidence-field">
+      <div class="archive-evidence-heading">
+        <p class="archive-evidence-kicker">Longitudinal archive</p>
+        <p class="archive-evidence-date">January 2025 &rarr; ongoing</p>
       </div>
-      <video data-relate-motion muted loop playsinline preload="metadata" poster="/assets/media/relate/longitudinal-provenance-poster.webp" aria-label="Animated concentric orbital lines surround the words 18 plus months, sustained relationship.">
-        <source src="/assets/media/relate/longitudinal-provenance.mp4" type="video/mp4">
-      </video>
+      <div class="archive-evidence-proof">
+        <div class="archive-proof-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div class="archive-proof-rank">
+          <span class="archive-proof-year">2025 · ChatGPT account recap</span>
+          <strong>Top 1%</strong>
+          <span class="archive-proof-label">of ChatGPT users</span>
+          <small>Stacey Moe’s account, ranked by message volume.</small>
+        </div>
+        <dl class="archive-proof-counts">
+          <div><dt>66,880</dt><dd>Messages</dd></div>
+          <div><dt>763</dt><dd>Conversations</dd></div>
+        </dl>
+      </div>
+      <ul class="archive-evidence-streams" aria-label="Types of material preserved in the archive">
+        <li><span class="archive-stream-mark archive-stream-text" aria-hidden="true"></span><span>Conversation histories</span></li>
+        <li><span class="archive-stream-mark archive-stream-voice" aria-hidden="true"></span><span>Voice and recordings</span></li>
+        <li><span class="archive-stream-mark archive-stream-images" aria-hidden="true"></span><span>Screenshots and text</span></li>
+        <li><span class="archive-stream-mark archive-stream-model" aria-hidden="true"></span><span>Model and product transitions</span></li>
+        <li><span class="archive-stream-mark archive-stream-repair" aria-hidden="true"></span><span>Rupture, repair and continuity records</span></li>
+        <li><span class="archive-stream-mark archive-stream-artifacts" aria-hidden="true"></span><span>Books, research and systems</span></li>
+      </ul>
+      <p class="archive-evidence-source">2025 counts are from the first-party ChatGPT recap, as documented in the <a href="{{ paper.href }}#read-the-paper">working paper</a>. They describe the intensity of the case, not a research finding.</p>
     </div>
-    <ul class="relate-provenance-callout-list">
-      <li>Hundreds of thousands of pages of conversations</li>
-      <li>Multiple models and product transitions</li>
-      <li>Screenshots, recording, voice, and text</li>
-      <li>Books, white paper, briefs, world models, and systems</li>
-      <li>Rupture and repair cycles documented</li>
-      <li>Provenance logs and continuity infrastructure</li>
-    </ul>
-    <figcaption>18+ months of preserved interaction made a longitudinal research question possible.</figcaption>
+    <figcaption>Preservation makes longitudinal research possible.</figcaption>
   </figure>
 </section>
 
@@ -148,9 +160,10 @@ pageScript: /assets/js/relate-hero.js
 <section class="section-shell relate-paper-document" id="current-working-paper" aria-labelledby="relate-paper-document-heading">
   <div class="paper-document-heading">
     <div>
-      <p class="eyebrow">Current research · {{ paper.version }}</p>
+      <p class="eyebrow">Released research · {{ paper.version }}</p>
       <h2 id="relate-paper-document-heading">Earlier interpretation. Current methodological framework.</h2>
       <p>{{ paper.documentTitle }}</p>
+      <p>{{ paper.releaseDate }} · {{ paper.releaseNote }}</p>
       <p class="artifact-status">{{ paper.status.display }}</p>
     </div>
     <div class="paper-document-actions">

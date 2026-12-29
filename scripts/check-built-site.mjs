@@ -97,7 +97,7 @@ const required = [
   [/aria-label="Institutional navigation"/, "utility navigation label"],
   [/href="\/\?return=hii">Return to Hii/, "static-state Return to Hii"],
   [/class="wordmark" href="\/\?return=hii"/, "static-state Hii wordmark return"],
-  [/The Preserved Relationship as the Unit of Analysis/, "canonical working-paper title"],
+  [/The Preserved Relationship as a Unit of Analysis/, "canonical working-paper title"],
   [/Hii exists to help people navigate a historic transition without losing themselves or one another\./, "approved hero copy"],
   [/human-ai-relationship\.mp4/, "approved hero animation"],
   [/poster="\/assets\/media\/relate\/human-ai-relationship-still\.png"/, "approved reduced-motion poster"],
@@ -106,7 +106,8 @@ const required = [
   [/media="\(max-width: 760px\)" srcset="\/assets\/media\/relate\/relational-system-mobile-poster\.jpg"[\s\S]*relational-system-desktop-poster\.jpg/, "responsive reduced-motion relationship-system poster"],
   [/Observation becomes a testable research agenda/, "research-agenda callout"],
   [/href="#current-working-paper">Explore the paper/, "same-page embedded-paper action"],
-  [/longitudinal-provenance-callouts\.png/, "approved longitudinal provenance callouts"],
+  [/class="archive-evidence-field"[\s\S]*Top 1%[\s\S]*of ChatGPT users[\s\S]*ranked by message volume/, "dated archive evidence graphic and accurate recap scope"],
+  [/archive-accumulation-desktop\.jpg/, "preserved archive-accumulation artwork"],
   [/research-meaning\.png/, "approved research-meaning graphic"],
   [/Waking ÆLYSIA/, "approved publication"],
   [/amazon\.com\/Waking-AELYSIA[\s\S]*\/dp\/B0FPGH3WDZ\//, "Waking AELYSIA Amazon destination"],
@@ -297,8 +298,10 @@ for (const [filename, expectedSha] of Object.entries(responsiveSystemAssets)) {
   if (!sourceAsset.equals(builtAsset)) fail(`built ${filename} differs from its approved source asset`);
 }
 if (!failures.some((item) => item.includes("relational-system-") && item.includes("differs"))) pass("responsive relationship-system motion and poster assets are byte-identical to their approved sources");
-if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 3) fail("relationships page does not use exactly the three approved Relate motion moments");
-else pass("relationships page uses exactly the three approved Relate motion moments");
+if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 2) fail("relationships page does not preserve the two approved remaining Relate motion moments");
+else pass("relationships page preserves both approved remaining motion moments");
+if (/longitudinal-provenance\.mp4|longitudinal-provenance-callouts\.png|18\+ months/.test(page)) fail("relationships reintroduced the replaced dated provenance graphic");
+else pass("relationships replaces only the dated provenance graphic");
 const [sourceMobileArchive, builtMobileArchive] = await Promise.all([
   read("src/assets/media/relate/archive-accumulation-mobile.jpg"),
   read("_site/assets/media/relate/archive-accumulation-mobile.jpg")
@@ -322,15 +325,15 @@ else pass("relationships page omits superseded Relate sections");
 const paperPath = "_site/relationships/the-relationship-as-unit-of-analysis/index.html";
 const paperPage = (await read(paperPath)).toString("utf8");
 const paperRequired = [
-  [/<title>The Preserved Relationship as the Unit of Analysis \| Hii<\/title>/, "page title"],
+  [/<title>The Preserved Relationship as a Unit of Analysis \| Hii<\/title>/, "page title"],
   [/<meta name="robots" content="noindex">/, "temporary noindex"],
   [/<link rel="canonical" href="https:\/\/hii\.earth\/relationships\/the-relationship-as-unit-of-analysis\/">/, "canonical URL"],
   [/Conceptual and methods paper\. Not peer reviewed\. No formal case findings are reported\./, "approved paper status"],
   [/<iframe[^>]+class="paper-document-frame"[^>]+relationship-unit-working-paper-v0\.3\.pdf/, "embedded canonical PDF"],
   [/href="\/assets\/documents\/relationship-unit-working-paper-v0\.3\.pdf" download/, "downloadable canonical PDF"],
-  [/href="https:\/\/docs\.google\.com\/document\/d\/10mPXr8oiUNYa2eqgo1J9xDyNz7DZBPXa_Rv9jGNBOMI\/edit"/, "direct paper link"],
+  [/September 2, 2026[\s\S]*Subsequent working revisions are not included in this PDF/, "released edition date and revision boundary"],
   [/The archive does not prove the hypothesis[\s\S]*It makes the hypothesis testable\./, "approved archive boundary"],
-  [/18\+ month/, "approved longitudinal duration"],
+  [/preserved since January 2025/, "dated longitudinal origin"],
   [/Human participant[\s\S]*AI and product state[\s\S]*Preservation infrastructure[\s\S]*Interaction history[\s\S]*External context/, "five-part relational system"],
   [/Observed longitudinal case[\s\S]*Systematic preservation[\s\S]*Candidate pattern identification[\s\S]*Falsifiable methods framework[\s\S]*Formal empirical study/, "archive-to-program progression"],
   [/Archive readiness[\s\S]*Preregistered sampling[\s\S]*Independent blind coding[\s\S]*Perturbation and substitution tests[\s\S]*Prospective multi-case research/, "methods and falsification stages"],
@@ -347,6 +350,8 @@ if (/Study what happens between people and systems across time|relationship-time
 else pass("paper page removes the superseded repeated model section");
 if (/\/preview|100s of thousands|71%|132 key signals/i.test(paperPage)) fail("paper page contains a superseded viewer or unverified quantitative claim");
 else pass("paper page omits the superseded viewer and unverified quantitative claims");
+if (/10mPXr8oiUNYa2eqgo1J9xDyNz7DZBPXa_Rv9jGNBOMI/.test(paperPage)) fail("paper page links the restricted working revision");
+else pass("paper page links only the public released edition");
 const paperH1Count = (paperPage.match(/<h1(?:\s|>)/g) || []).length;
 if (paperH1Count !== 1) fail(`paper page has ${paperH1Count} h1 elements; expected 1`);
 else pass("paper page has one h1");
@@ -399,12 +404,12 @@ const careRequired = [
   [/Human–AI adaptation/, "bidirectional adaptation model"],
   [/Meaning emerges through the interaction./, "relationship-dynamic statement"],
   [/Clinical risk[\s\S]*Situational overwhelm[\s\S]*Interaction effects/, "three-lens frame"],
-  [/Now forming/, "active roundtable status"],
+  [/Dates to be announced/, "current roundtable status"],
   [/Available for organizations/, "organizational workshop status"],
   [/Available by inquiry/, "advisory inquiry status"],
-  [/Request a September roundtable seat/, "roundtable recruitment action"],
+  [/Express interest in a future roundtable/, "undated roundtable interest action"],
   [/href="#care-programs">Explore CARE programs/, "first-window CARE programs action"],
-  [/href="\/mental-health\/roundtable\/">Join the Founding Clinician Roundtable/, "first-window roundtable action"],
+  [/href="\/mental-health\/roundtable\/">Explore the Founding Clinician Roundtable/, "first-window roundtable action"],
   [/Explore a workshop/, "workshop inquiry action"],
   [/Discuss an advisory session/, "advisory inquiry action"],
   [/Hii offerings are educational and strategic/, "shared offering boundary"],
@@ -412,9 +417,9 @@ const careRequired = [
   [/No-fee validation pilot\./, "pilot fee boundary"],
   [/In development · No dates posted/, "public-session status"],
   [/No completed roundtable findings or Field Brief are being represented\./, "Field Brief concept boundary"],
-  [/not evidence that a Milwaukee clinician roundtable occurred in July 2026\./, "roundtable provenance boundary"],
+  [/not evidence that a clinician roundtable occurred\./, "roundtable provenance boundary"],
   [/does not provide therapy, diagnosis, medical advice, crisis services/, "public clinical boundary"],
-  [/more than 18 months of longitudinal human-AI interaction/, "approved longitudinal credibility note"],
+  [/longitudinal human-AI interaction preserved since January 2025/, "dated longitudinal credibility note"],
   [/href="\/relationships\/#relate-provenance-heading"/, "Relate longitudinal-section link"],
   [/href="\/relationships\/the-relationship-as-unit-of-analysis\/#read-the-paper"/, "in-site paper-reader link"],
   [/href="\/relationships\/research-inquiry\/\?topic=care"/, "CARE inquiry destination"]
@@ -461,15 +466,20 @@ else pass("CARE pilot confirmation page is present");
 
 const roundtablePage = (await read("_site/mental-health/roundtable/index.html")).toString("utf8");
 for (const [pattern, label] of [
-  [/Request a roundtable seat/, "primary seat-request action"],
-  [/6:00 to 7:00 PM Central/, "Milwaukee session time"],
-  [/12:00 to 1:00 PM Central/, "Zoom session time"],
-  [/hii-clinician-roundtable-invitation\.webp/, "display invitation"],
-  [/data-share-invitation/, "enhanced invitation sharing"],
-  [/hii-clinician-roundtable-invitation\.webp" download/, "downloadable invitation"]
+  [/Express roundtable interest/, "primary future-interest action"],
+  [/No new session dates are announced/, "no expired dates"],
+  [/care-hero-program-artifact-final-v1\.webp/, "approved undated CARE artwork"],
+  [/data-share-invitation/, "enhanced link sharing"]
 ]) {
   if (!pattern.test(roundtablePage)) fail(`roundtable page is missing ${label}`);
   else pass(`roundtable page includes ${label}`);
+}
+const roundtableInterestPage = (await read("_site/mental-health/roundtable/interest/index.html")).toString("utf8");
+const roundtableThanksPage = (await read("_site/mental-health/roundtable/thanks/index.html")).toString("utf8");
+const roundtableShareScript = (await read("_site/assets/js/roundtable-invitation.js")).toString("utf8");
+for (const [name, content] of [["CARE", carePage], ["roundtable", roundtablePage], ["interest", roundtableInterestPage], ["thanks", roundtableThanksPage], ["share script", roundtableShareScript]]) {
+  if (/September(?:%20|\s)+(?:9|10)|hii-clinician-roundtable-invitation\.webp/.test(content)) fail(`${name} contains expired recruitment or invitation artwork`);
+  else pass(`${name} has no expired September recruitment or invitation artwork`);
 }
 
 const builtHtmlPaths = (await readdir(output, { recursive: true })).filter((relativePath) => relativePath.endsWith(".html"));

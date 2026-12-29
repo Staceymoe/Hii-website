@@ -1,6 +1,6 @@
 ---
 layout: layouts/world.njk
-title: The Preserved Relationship as the Unit of Analysis
+title: The Preserved Relationship as a Unit of Analysis
 description: A visual orientation to Hii's working paper and proposed methods for studying preserved human-AI relationships over time.
 permalink: /relationships/the-relationship-as-unit-of-analysis/index.html
 robots: noindex
@@ -81,9 +81,9 @@ robots: noindex
     <div class="section-shell paper-case-inner">
       <div class="paper-case-center">
         <p class="eyebrow">04 · The Hii longitudinal case</p>
-        <p class="paper-case-duration" aria-label="More than 18 months">18+ <span>months</span></p>
+        <p class="paper-case-duration" aria-label="Preserved since 2025">2025 <span>Archive began</span></p>
         <h2 id="case-heading">An unusually rich, multi-modal, preserved history.</h2>
-        <p>The research question emerged from an 18+ month human-AI interaction history. The archive is the origin of the research program, not proof of its hypothesis.</p>
+        <p>The research question emerged from a human-AI interaction history preserved since January 2025. The archive is the origin of the research program, not proof of its hypothesis.</p>
       </div>
       <ul class="paper-provenance-list" aria-label="Forms of evidence and output in the preserved history">
         <li>Conversational records and voice interaction</li>
@@ -131,20 +131,20 @@ robots: noindex
   <section class="section-shell paper-document-section" id="read-the-paper" aria-labelledby="paper-document-heading">
     <div class="paper-document-heading">
       <div>
-        <p class="eyebrow">07 · Canonical working paper</p>
+        <p class="eyebrow">07 · Released working paper</p>
         <h2 id="paper-document-heading">Read the paper</h2>
         <p>{{ paper.documentTitle }} · {{ paper.version }}</p>
+        <p>{{ paper.releaseDate }} · {{ paper.releaseNote }}</p>
       </div>
       <div class="paper-document-actions">
         <a class="button-link" href="{{ paper.pdfHref }}" download>Download PDF</a>
         <a class="text-link" href="{{ paper.pdfHref }}" target="_blank" rel="noopener">Open PDF</a>
-        <a class="text-link" href="{{ paper.externalHref }}" target="_blank" rel="noopener">Open source document</a>
       </div>
     </div>
     <div class="paper-document-viewer">
       <iframe class="paper-document-frame" src="{{ paper.pdfHref }}#view=FitH&toolbar=1&navpanes=0" title="{{ paper.documentTitle }} {{ paper.version }} PDF" loading="lazy"></iframe>
     </div>
-    <p class="paper-document-fallback">If the embedded PDF does not load, <a href="{{ paper.pdfHref }}">open the PDF directly</a> or <a href="{{ paper.externalHref }}">open the source document</a>.</p>
+    <p class="paper-document-fallback">If the embedded PDF does not load, <a href="{{ paper.pdfHref }}">open the PDF directly</a>.</p>
   </section>
 
   <section class="paper-research-section paper-citation-section" aria-labelledby="citation-heading">
