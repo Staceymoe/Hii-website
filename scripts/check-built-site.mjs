@@ -539,26 +539,27 @@ for (const route of ["relationships", "mental-health", "understand", "adaptation
   else pass(`sitemap includes /${route}/`);
 }
 
-const builtFrontDoorJs = (await read("_site/front-door.js")).toString("utf8");
+const builtFrontDoor = (await read("_site/index.html")).toString("utf8");
 const frontDoorRoutes = [
-  ["Relate", "/relationships/"],
-  ["Adapt", "/adaptation/"],
-  ["Care", "/mental-health/"],
-  ["Prepare", "/institutional-readiness/"],
-  ["Govern", "/governance/"],
-  ["Understand", "/understand/"],
-  ["Study", "/research/"]
+  ["Relate", "/relationships/"], ["Adapt", "/adaptation/"],
+  ["Care", "/mental-health/"], ["Prepare", "/institutional-readiness/"],
+  ["Govern", "/governance/"], ["Understand", "/understand/"], ["Study", "/research/"]
 ];
 for (const [destination, route] of frontDoorRoutes) {
-  if (!builtFrontDoorJs.includes(`destination === '${destination}') window.location.assign('${route}')`)) fail(`front door lacks the ${destination} routing seam`);
-  else pass(`front door routes ${destination} to ${route}`);
+  if (!builtFrontDoor.includes('data-destination="' + destination + '" href="' + route + '"')) fail("front door lacks immediate native route: " + destination);
+  else pass("front door routes " + destination + " to " + route);
 }
+if (!builtFrontDoor.includes('href="/relationships/research-inquiry/"')) fail("front door lacks contact action");
+if (/\bautoplay\b|<video[^>]+\bsrc=|<(?:a|button)[^>]*\bdisabled\b/.test(builtFrontDoor)) fail("front door has blocking or eagerly loaded video/navigation");
+if (!builtFrontDoor.includes('data-skip-intro hidden') || !builtFrontDoor.includes('data-opening-motion muted playsinline preload="none"')) fail("front door lacks optional skippable motion controls");
+if (!builtFrontDoor.includes("Hii exists to help people navigate a historic transition without losing themselves or one another.")) fail("mission omitted from HTML");
+const candidateSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
+if (sha(candidateSource) !== "8dc42d53ed6edfed034940991673112aab12dc32d0d05af297e822b723fbebd9") fail("pinned front-door candidate HTML changed");
 
-const approvedSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
-const approvedSourceHash = sha(approvedSource);
-if (approvedSourceHash !== "e4ebf7ab4ff0cc0fbf60dce6aafc760f77b41996d254869de337e56a9f44e1b0") {
-  fail("approved front-door HTML checksum changed");
-}
+const openingAsset = "assets/media/observatory/hii-opening-3s.mp4";
+if (!(await read("src/" + openingAsset)).equals(await read("_site/" + openingAsset))) fail("short opening differs from source");
+const robots = (await read("_site/robots.txt")).toString("utf8");
+if (!/User-agent: \*\s+Allow: \//.test(robots) || !robots.includes("Sitemap: https://hii.earth/sitemap.xml")) fail("ordinary crawler access or sitemap missing");
 
 if (failures.length) {
   console.error("\nBuild checks failed:");
