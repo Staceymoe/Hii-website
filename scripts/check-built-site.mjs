@@ -552,7 +552,10 @@ for (const [destination, route] of frontDoorRoutes) {
 if (!builtFrontDoor.includes('href="/relationships/research-inquiry/"')) fail("front door lacks contact action");
 if (/data-hero-motion|autoplay|<video[^>]+\bsrc=/.test(builtFrontDoor)) fail("front door has blocking or eagerly loaded video");
 const candidateSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
-if (sha(candidateSource) !== "ca1ea3fe865a6252c1050467a1d13ad7f29d2e68f7db5e36d5255bf89ab35729") fail("pinned front-door candidate HTML changed");
+if (sha(candidateSource) !== "95ce560a16a1810f72772010930e8afb042ad52da639f6e55379da547d525e90") fail("pinned front-door candidate HTML changed");
+
+const observatoryAsset = "assets/media/observatory/hii-ivory-arch.webp";
+if (!(await read("src/" + observatoryAsset)).equals(await read("_site/" + observatoryAsset))) fail("approved observatory image differs from source");
 
 if (failures.length) {
   console.error("\nBuild checks failed:");

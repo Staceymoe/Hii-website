@@ -5,8 +5,8 @@ const digest = (content) => createHash("sha256").update(content).digest("hex");
 const sourceOnly = process.argv.includes("--source-only");
 // Candidate interface is pinned separately from the previously approved media.
 const candidate = {
-  "index.html": "ca1ea3fe865a6252c1050467a1d13ad7f29d2e68f7db5e36d5255bf89ab35729",
-  "front-door.css": "60d2b75d8a642d5bb989d503dda45c4bf863b59a87762cb0360d2eb6c49ec4a1",
+  "index.html": "95ce560a16a1810f72772010930e8afb042ad52da639f6e55379da547d525e90",
+  "front-door.css": "4101b4a5237d18999e74b21c55d76633fd545fbbe7cc04717fad50b85a9980df",
   "front-door.js": "6ac9cb52748840e39c628ff08884f942552684ed5feb0e1666ba295549f7a895"
 };
 const media = {
@@ -26,6 +26,7 @@ for (const [file, sha] of Object.entries(candidate)) {
 }
 await check("restart-front-door/hii-hero-front-door-final-frame.jpg", media["hii-hero-front-door-final-frame.jpg"]);
 await check("src/assets/media/relate/hii-observatory-mark.webp", "328eed87dde71436f1eac314950e2ea2263781e6fdd76845bbe8995a51cdd59f");
+await check("src/assets/media/observatory/hii-ivory-arch.webp", "4b996234b7ea0a0637906f1bc75fb141da0923d565fa246958eac8fa100f8578");
 if (!sourceOnly) {
   for (const [file, sha] of Object.entries(media)) await check("_restart/media/" + file, sha);
 }
