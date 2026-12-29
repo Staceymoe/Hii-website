@@ -17,6 +17,12 @@ assert.ok(!/\bautoplay\b|preload="auto"|12\.2/.test(html));
 assert.ok(!/<video[^>]+\bsrc=/.test(html));
 assert.ok(html.includes('data-opening-motion muted playsinline preload="none"'));
 assert.ok(html.includes('data-skip-intro hidden'));
+assert.ok(/\.world\s*\{[^}]*justify-content:\s*flex-start/.test(css),"world headings share a top-aligned baseline even if descriptions wrap");
+assert.ok(!/\.world\s*\{[^}]*justify-content:\s*center/.test(css),"no independently vertically centered destination groups");
+assert.ok(/\.mission-lead\s*\{[^}]*text-wrap:\s*balance/.test(css),"mission line lengths intentionally balanced");
+assert.ok(/\.keep-together\s*\{[^}]*white-space:\s*nowrap/.test(css),"prevent splitting human adaptation");
+assert.ok(html.includes('<span class="keep-together">human adaptation</span>'));
+
 assert.ok(!html.includes('data-replay-intro'),"no replay button");
 assert.ok(css.includes("prefers-reduced-motion: reduce"));
 assert.ok(html.includes('href="/media/hii-film-approved-web-1080p.mp4" data-film-open'));

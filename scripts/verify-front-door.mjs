@@ -5,8 +5,8 @@ const digest = (content) => createHash("sha256").update(content).digest("hex");
 const sourceOnly = process.argv.includes("--source-only");
 // Candidate interface is pinned separately from the previously approved media.
 const candidate = {
-  "index.html": "2c1bead868332d94920ed097f552afc0bbdd0295e73ebc5fb137d94bc80a0918",
-  "front-door.css": "6424c922ed7fa418c592bad105fa2e06089b3a94b056befc96dd6e46d25354c5",
+  "index.html": "084a4c9c68efb3d84f1f1e30a621ba20967e0a11597aa4b5a1a0f4ddde5f09d8",
+  "front-door.css": "dad380104c82361befbac5cb172b6e5c551cad10de46626d2ace73db8223b52a",
   "front-door.js": "d1ef2e1af8a60649d42d20213127d3ee7ff16c61cbc4ef1bc4eb9d6561e0a09d"
 };
 const media = {

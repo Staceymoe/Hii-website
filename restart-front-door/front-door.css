@@ -45,17 +45,18 @@ a:focus-visible, button:focus-visible, nav:focus-visible { outline: 2px solid va
 .intro-control { position: absolute; z-index: 5; bottom: .8rem; right: .85rem; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem .8rem; color: var(--ivory-soft); background: #090909e6; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; font-size: .79rem; }
 .intro-control:hover { color: var(--ivory); border-color: var(--champagne); }
 .intro-control span { color: var(--champagne); }
-.destinations { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .3rem 0; }
-.world { min-height: 66px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: .1rem; padding: .4rem .2rem; }
-.world strong { font-size: clamp(.9rem,1.3vw,1.12rem); font-weight: 500; }
-.world small { color: var(--ivory-soft); font-size: clamp(.64rem,.9vw,.76rem); line-height: 1.3; }
+.destinations { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: .7rem 0; }
+.world { min-height: 70px; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center; gap: .35rem; padding: .5rem .2rem; }
+.world strong { font-size: clamp(.9rem,1.3vw,1.12rem); font-weight: 500; line-height: 1.25; letter-spacing: -.015em; }
+.world small { color: var(--ivory-soft); font-size: clamp(.64rem,.9vw,.76rem); line-height: 1.35; min-height: 2.7em; max-width: 17ch; text-wrap: balance; }
 .world:hover { color: var(--champagne); }
 .world:hover small { color: var(--ivory); }
-.mission { text-align: center; margin: .95rem auto .6rem; max-width: 850px; }
-.mission p { margin: 0 0 .25rem; font-size: clamp(1.05rem,1.65vw,1.3rem); font-weight: 500; }
-.mission .bridge { font-size: .86rem; font-weight: 400; color: var(--ivory-soft); }
-.film-link { display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; font-size: .83rem; color: var(--champagne); }
-.film-link span { font-size: 1.3em; }
+.mission { text-align: center; width: 100%; margin: 0 auto; padding: clamp(1.5rem,3vw,2.5rem) 0 clamp(1.2rem,2vw,1.8rem); }
+.mission-lead { margin: 0 auto; max-width: 44ch; font-size: clamp(1.25rem,2.45vw,2rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.28; text-wrap: balance; }
+.mission .bridge { margin: 1rem auto 0; max-width: 42ch; font-size: clamp(.86rem,1.3vw,1.05rem); line-height: 1.55; font-weight: 400; color: var(--ivory-soft); text-wrap: balance; }
+.keep-together { white-space: nowrap; }
+.film-link { margin-top: .8rem; display: inline-flex; min-height: 44px; align-items: center; gap: .4rem; font-size: .83rem; font-weight: 500; color: var(--champagne); }
+.film-link span { font-size: 1.05em; }
 .footer { display: flex; justify-content: space-between; align-items: center; gap: .75rem; flex-wrap: wrap; border-top: 1px solid var(--line); margin-top: auto; padding: .45rem 0; color: var(--ivory-soft); font-size: .73rem; }
 .footer div { display: flex; gap: 1rem; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
@@ -78,19 +79,19 @@ a:focus-visible, button:focus-visible, nav:focus-visible { outline: 2px solid va
   .hero-stage { inset: 0 auto auto 50%; width: 181.333%; height: auto; transform: translateX(-50%); }
   .hero-frame, .opening-motion { clip-path: polygon(28% 0,100% 0,100% 100%,0 100%,0 23%,28% 23%); }
   .intro-control { bottom: .12rem; right: .1rem; font-size: .71rem; min-height: 44px; padding: .45rem .7rem; }
-  .destinations { display: flex; flex-wrap: wrap; justify-content: center; gap: .15rem 0; }
-  .world { min-height: 54px; width: 25%; padding: .4rem .1rem; }
-  .world strong { font-size: .84rem; }
-  .world small { font-size: .61rem; }
-  .mission { margin-top: .85rem; }
-  .mission p { font-size: 1.05rem; line-height: 1.45; }
-  .mission .bridge { font-size: .77rem; }
+  .destinations { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; gap: .6rem 0; padding: .85rem 0; }
+  .world { min-height: 67px; width: 25%; padding: .35rem .12rem; gap: .33rem; }
+  .world strong { font-size: clamp(.75rem,3.65vw,.95rem); }
+  .world small { font-size: clamp(.62rem,2.82vw,.76rem); max-width: 14ch; }
+  .mission { padding: 1.65rem .35rem 1.25rem; }
+  .mission-lead { max-width: 29ch; font-size: clamp(1.18rem,5.5vw,1.5rem); line-height: 1.3; }
+  .mission .bridge { max-width: 36ch; font-size: .9rem; margin-top: .9rem; }
+  .film-link { margin-top: .6rem; font-size: .8rem; }
   .hii-film { aspect-ratio: 9 / 16; max-height: 72svh; }
   .footer { justify-content: center; text-align: center; gap: .25rem; }
   .footer span { flex-basis: 100%; }
 }
 @media (max-width: 370px) {
-  .world { width: 33.333%; }
   .welcome h1 { max-width: 174px; font-size: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }

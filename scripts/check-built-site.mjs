@@ -554,7 +554,7 @@ if (/\bautoplay\b|<video[^>]+\bsrc=|<(?:a|button)[^>]*\bdisabled\b/.test(builtFr
 if (!builtFrontDoor.includes('data-skip-intro hidden') || !builtFrontDoor.includes('data-opening-motion muted playsinline preload="none"')) fail("front door lacks optional skippable motion controls");
 if (!builtFrontDoor.includes("Hii exists to help people navigate a historic transition without losing themselves or one another.")) fail("mission omitted from HTML");
 const candidateSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
-if (sha(candidateSource) !== "2c1bead868332d94920ed097f552afc0bbdd0295e73ebc5fb137d94bc80a0918") fail("pinned front-door candidate HTML changed");
+if (sha(candidateSource) !== "084a4c9c68efb3d84f1f1e30a621ba20967e0a11597aa4b5a1a0f4ddde5f09d8") fail("pinned front-door candidate HTML changed");
 
 const openingAsset = "assets/media/observatory/hii-opening-5s.mp4";
 if (!(await read("src/" + openingAsset)).equals(await read("_site/" + openingAsset))) fail("short opening differs from source");
