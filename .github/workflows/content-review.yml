@@ -1,0 +1,16 @@
+name: Public content review
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 15 * * 1'
+permissions:
+  contents: read
+jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-content-freshness.mjs --review
