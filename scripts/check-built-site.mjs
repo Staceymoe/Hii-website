@@ -106,7 +106,9 @@ const required = [
   [/media="\(max-width: 760px\)" srcset="\/assets\/media\/relate\/relational-system-mobile-poster\.jpg"[\s\S]*relational-system-desktop-poster\.jpg/, "responsive reduced-motion relationship-system poster"],
   [/Observation becomes a testable research agenda/, "research-agenda callout"],
   [/href="\/assets\/documents\/relationship-unit-working-paper-v0\.3\.pdf"[^>]*>Read the paper/, "direct public PDF action"],
-  [/longitudinal-provenance-callouts\.png/, "approved longitudinal provenance callouts"],
+  [/class="section-shell relate-credibility"[^>]*>[\s\S]*?<time datetime="2025-03">March 2025<\/time>[\s\S]*?Top 1%[\s\S]*?Founder-reported 2025 ChatGPT recap/, "dated and qualified credibility band"],
+  [/154,142[\s\S]*?1,715 conversations[\s\S]*?July 13, 2026/, "dated structured-corpus count"],
+  [/relate-record-list/, "accessible preserved evidence list"],
   [/research-meaning\.png/, "approved research-meaning graphic"],
   [/Waking ÆLYSIA/, "approved publication"],
   [/amazon\.com\/Waking-AELYSIA[\s\S]*\/dp\/B0FPGH3WDZ\//, "Waking AELYSIA Amazon destination"],
@@ -136,8 +138,12 @@ for (const removedSection of ["Flagship artifact", "Relationship literacy", "Stu
 }
 if (!failures.some((item) => item.includes("retains removed content"))) pass("relationships page omits superseded standalone sections");
 
+if (/longitudinal-provenance-(?:callouts\.png|poster\.webp)|longitudinal-provenance\.mp4/.test(page)) fail("RELATE still displays the superseded provenance infographic");
+else pass("RELATE uses native readable provenance text while retaining original assets");
+
 const relateOrder = [
   'class="relate-hero',
+  'class="section-shell relate-credibility',
   'class="relate-research-intro',
   'class="section-shell relate-artifact-section',
   'class="section-shell relate-provenance-section',
