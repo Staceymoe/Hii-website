@@ -18,9 +18,19 @@ cp restart-front-door/hii-hero-front-door-final-frame.jpg "$OUT/media/hii-hero-f
 
 python -m pip install --quiet --disable-pip-version-check gdown
 
-gdown "https://drive.google.com/uc?id=${HERO_ID}" -O "$OUT/media/hii-hero-front-door-approved.mp4"
-gdown "https://drive.google.com/uc?id=${FILM_ID}" -O "$OUT/media/hii-film-approved-web-1080p.mp4"
-gdown "https://drive.google.com/uc?id=${MOBILE_FILM_ID}" -O "$OUT/media/hii-film-mobile-vertical.mp4"
+stage_media() {
+  local drive_id="$1" name="$2"
+  local dest="$OUT/media/$name"
+  if ! gdown "https://drive.google.com/uc?id=${drive_id}" -O "$dest"; then
+    echo "Drive unavailable for $name. Checking the public Hii copy against the same approved checksum."
+    curl --fail --silent --show-error --max-time 180 --retry 2 \
+      "https://hii.earth/media/$name" --output "$dest"
+  fi
+}
+
+stage_media "$HERO_ID" hii-hero-front-door-approved.mp4
+stage_media "$FILM_ID" hii-film-approved-web-1080p.mp4
+stage_media "$MOBILE_FILM_ID" hii-film-mobile-vertical.mp4
 
 ACTUAL_HERO_SHA="$(sha256sum "$OUT/media/hii-hero-front-door-approved.mp4" | awk '{print $1}')"
 ACTUAL_FILM_SHA="$(sha256sum "$OUT/media/hii-film-approved-web-1080p.mp4" | awk '{print $1}')"

@@ -1,5 +1,7 @@
 # Hii website
 
+[Explore Hii’s research and publications](https://hii.earth/research/) or read [why Hii studies human–AI relationships over time](https://hii.earth/relationships/).
+
 The active build uses Eleventy behind the approved Hii front door. The front door remains an isolated, checksum-protected artifact; world and utility pages are generated from shared layouts, components, and structured data.
 
 ## Protected architecture
