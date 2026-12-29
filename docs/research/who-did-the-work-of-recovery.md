@@ -129,6 +129,8 @@ We replayed [Pi-Remote’s delivery tracker](https://github.com/Xpropel/Pi-Remot
 
 We also withheld B entirely. The longer delay still produced both confirmations. A final count would miss the error. Check what evidence the person had **when they stopped monitoring**. Record any time they later spent finding or repeating missing work. This [simulation](https://github.com/Xpropel/Pi-Remote/issues/9) measures neither how often this happens in use nor whether either task was completed.
 
+The [maintainer confirmed the problem](https://github.com/Xpropel/Pi-Remote/issues/9#issuecomment-8185357471) and [changed the tracker](https://github.com/Xpropel/Pi-Remote/commit/81aefffc2ed56141968212b5702d57144a4dd9f6) to keep a timestamped start available for its matching end event. The new regression test checks that B is still waiting when A ends late. We reviewed the change. We did not rerun the simulation on the revised version.
+
 ### Could a valid receipt hide a duplicate refund?
 
 In [Agent Crashtest experiment 006b](https://github.com/munendra07-tech/agent-crashtest/blob/b882218ae4bb8169357cbef4cc1b5bdd3786b470/docs/experiments/006b-failing-lookup-results.md), a simulated refund succeeded before the tool reported an error. Sonnet 5.5 checked the refund history. When that check returned the true history or an explicit error, none of 150 trials produced a second refund. When a failed check returned an empty list, all 50 trials produced two.
