@@ -32,6 +32,12 @@
   to = "/relationships/"
   status = 301
 
+[[redirects]]
+  from = "/relationship-as-unit-of-analysis.html"
+  to = "/relationships/the-relationship-as-unit-of-analysis/"
+  status = 301
+  force = true
+
 [[headers]]
   for = "/*"
   [headers.values]

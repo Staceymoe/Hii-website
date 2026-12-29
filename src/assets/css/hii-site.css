@@ -279,13 +279,19 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
 .relate-provenance-boundary span, .relate-provenance-boundary strong { display: block; }
 .relate-provenance-boundary span { max-width: 18ch; font-size: clamp(1.55rem, 2.15vw, 2.15rem); font-weight: 400; letter-spacing: -0.035em; }
 .relate-provenance-boundary strong { margin-top: 1rem; font-size: clamp(1.05rem, 1.45vw, 1.28rem); font-weight: 650; }
-.relate-provenance-visual { margin: 0; }
-.relate-provenance-stage { position: relative; isolation: isolate; aspect-ratio: 5250 / 2953; overflow: hidden; }
-.relate-provenance-callouts { position: absolute; z-index: 2; inset: 0; pointer-events: none; }
-.relate-provenance-callouts img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.relate-provenance-stage video { position: absolute; z-index: 1; top: 50%; left: 51%; display: block; width: 40%; height: auto; clip-path: circle(45% at 50% 50%); transform: translate(-50%, -50%); }
-.relate-provenance-callout-list { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-.relate-provenance-visual figcaption { max-width: 33rem; margin: 0.5rem auto 0; color: var(--ivory); font-size: clamp(1.35rem, 2vw, 2rem); line-height: 1.08; letter-spacing: -0.035em; text-align: center; }
+.relate-provenance-record { min-width: 0; border-top: 1px solid var(--line); }
+.relate-record-metric { padding: clamp(1.5rem, 3vw, 2.5rem) 0; border-bottom: 1px solid var(--line); }
+.relate-record-value { margin: 0 0 0.65rem; color: var(--champagne); font-size: clamp(3rem, 6vw, 5.3rem); font-weight: 400; letter-spacing: -0.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.relate-record-caption { max-width: 40ch; margin-bottom: 0; color: var(--ivory-soft); font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.55; }
+.relate-record-list { list-style: none; display: grid; margin: 0; padding: 0; color: var(--ivory-soft); }
+.relate-record-list li { padding: 0.9rem 0; border-bottom: 1px solid var(--line); font-size: clamp(0.97rem, 1.22vw, 1.12rem); }
+.relate-credibility { border-top: 1px solid var(--line); padding-block: clamp(1.5rem, 3.25vw, 2.75rem) clamp(2rem, 4vw, 3.5rem); }
+.relate-credibility-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 4vw, 3.5rem); }
+.relate-credibility-item { min-width: 0; }
+.relate-credibility-item + .relate-credibility-item { border-left: 1px solid var(--line); padding-left: clamp(1rem, 4vw, 3.5rem); }
+.relate-credibility-value { color: var(--champagne); font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 400; line-height: 1.12; letter-spacing: -0.045em; margin: 0 0 0.7rem; font-variant-numeric: tabular-nums; }
+.relate-credibility-label { color: var(--ivory); font-size: clamp(0.95rem, 1.4vw, 1.25rem); margin: 0; line-height: 1.45; max-width: 32ch; }
+.relate-credibility-source { color: var(--muted); font-size: 0.83rem; line-height: 1.45; margin: 0.55rem 0 0; }
 .relate-archive-section { padding-block: clamp(4.5rem, 7vw, 6.5rem); background: #05080c; border-block: 1px solid var(--line); }
 .relate-wide { width: min(calc(100% - 2rem), 104rem); margin-inline: auto; }
 .relate-archive-heading { width: min(calc(100% - 1rem), var(--max)); margin: 0 auto clamp(2.5rem, 4vw, 4rem); }
@@ -746,12 +752,14 @@ h3 { font-size: clamp(1.3rem, 2vw, 1.7rem); }
   .relate-research-grid { padding-block: 3.75rem; }
   .relate-paper-card h2, .relate-provenance-copy h2, .relate-artifact-copy h2 { font-size: clamp(2.5rem, 12vw, 4rem); }
   .relate-provenance-section, .relate-artifact-section { padding-block: 4rem; }
-  .relate-provenance-visual { grid-row: 1; }
-  .relate-provenance-stage { aspect-ratio: auto; }
-  .relate-provenance-callouts { display: none; }
-  .relate-provenance-stage video { position: static; width: 100%; clip-path: none; transform: none; }
-  .relate-provenance-callout-list { position: static; display: grid; grid-template-columns: 1fr; gap: 1px; width: auto; height: auto; margin: 1rem 0 0; padding: 1px; overflow: visible; clip: auto; background: var(--line); list-style: none; }
-  .relate-provenance-callout-list li { padding: 1rem 1.2rem; background: var(--ink); color: var(--ivory-soft); font-size: 0.84rem; letter-spacing: 0.04em; text-transform: uppercase; }
+  .relate-credibility { padding-block: 1.45rem 2.1rem; }
+  .relate-credibility-grid { gap: 0.9rem; }
+  .relate-credibility-item + .relate-credibility-item { padding-left: 0.9rem; }
+  .relate-credibility-value { font-size: clamp(1.25rem, 5.6vw, 2.25rem); margin-bottom: 0.55rem; }
+  .relate-credibility-label { font-size: 0.91rem; }
+  .relate-credibility-source { font-size: 0.78rem; }
+  .relate-record-metric { padding-block: 1.5rem; }
+  .relate-record-value { font-size: clamp(2.8rem, 11vw, 4rem); }
   .relate-interpretation-graphic img { display: none; }
   .relate-interpretation-mobile { display: block; padding: 3.75rem 1rem; }
   .relate-interpretation-mobile-title { margin: 0 0 2.5rem; font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1.05; letter-spacing: -0.04em; }

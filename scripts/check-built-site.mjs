@@ -97,7 +97,7 @@ const required = [
   [/aria-label="Institutional navigation"/, "utility navigation label"],
   [/href="\/\?return=hii">Return to Hii/, "static-state Return to Hii"],
   [/class="wordmark" href="\/\?return=hii"/, "static-state Hii wordmark return"],
-  [/The Preserved Relationship as the Unit of Analysis/, "canonical working-paper title"],
+  [/The Preserved Relationship as a Unit of Analysis/, "canonical working-paper title"],
   [/Hii exists to help people navigate a historic transition without losing themselves or one another\./, "approved hero copy"],
   [/human-ai-relationship\.mp4/, "approved hero animation"],
   [/poster="\/assets\/media\/relate\/human-ai-relationship-still\.png"/, "approved reduced-motion poster"],
@@ -105,8 +105,10 @@ const required = [
   [/<video class="relate-system-animation" data-relate-motion data-hold-final-frame data-mobile-src="\/assets\/media\/relate\/relational-system-mobile\.mp4" data-desktop-src="\/assets\/media\/relate\/relational-system-desktop\.mp4" muted playsinline preload="metadata"[^>]*><\/video>/, "explicitly selected responsive relationship-system animation with final-frame hold"],
   [/media="\(max-width: 760px\)" srcset="\/assets\/media\/relate\/relational-system-mobile-poster\.jpg"[\s\S]*relational-system-desktop-poster\.jpg/, "responsive reduced-motion relationship-system poster"],
   [/Observation becomes a testable research agenda/, "research-agenda callout"],
-  [/href="#current-working-paper">Explore the paper/, "same-page embedded-paper action"],
-  [/longitudinal-provenance-callouts\.png/, "approved longitudinal provenance callouts"],
+  [/href="\/assets\/documents\/relationship-unit-working-paper-v0\.3\.pdf"[^>]*>Read the paper/, "direct public PDF action"],
+  [/class="section-shell relate-credibility"[^>]*>[\s\S]*?<time datetime="2025-03">March 2025<\/time>[\s\S]*?Top 1%[\s\S]*?Founder-reported 2025 ChatGPT recap/, "dated and qualified credibility band"],
+  [/154,142[\s\S]*?1,715 conversations[\s\S]*?July 13, 2026/, "dated structured-corpus count"],
+  [/relate-record-list/, "accessible preserved evidence list"],
   [/research-meaning\.png/, "approved research-meaning graphic"],
   [/Waking ÆLYSIA/, "approved publication"],
   [/amazon\.com\/Waking-AELYSIA[\s\S]*\/dp\/B0FPGH3WDZ\//, "Waking AELYSIA Amazon destination"],
@@ -136,13 +138,17 @@ for (const removedSection of ["Flagship artifact", "Relationship literacy", "Stu
 }
 if (!failures.some((item) => item.includes("retains removed content"))) pass("relationships page omits superseded standalone sections");
 
+if (/longitudinal-provenance-(?:callouts\.png|poster\.webp)|longitudinal-provenance\.mp4/.test(page)) fail("RELATE still displays the superseded provenance infographic");
+else pass("RELATE uses native readable provenance text while retaining original assets");
+
 const relateOrder = [
   'class="relate-hero',
+  'class="section-shell relate-credibility',
   'class="relate-research-intro',
+  'class="section-shell relate-artifact-section',
   'class="section-shell relate-provenance-section',
   'class="relate-archive-section',
   'class="relate-interpretation-section',
-  'class="section-shell relate-artifact-section',
   'class="section-shell relate-paper-document',
   'class="relate-conclusion',
   'class="site-footer"'
@@ -297,8 +303,8 @@ for (const [filename, expectedSha] of Object.entries(responsiveSystemAssets)) {
   if (!sourceAsset.equals(builtAsset)) fail(`built ${filename} differs from its approved source asset`);
 }
 if (!failures.some((item) => item.includes("relational-system-") && item.includes("differs"))) pass("responsive relationship-system motion and poster assets are byte-identical to their approved sources");
-if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 3) fail("relationships page does not use exactly the three approved Relate motion moments");
-else pass("relationships page uses exactly the three approved Relate motion moments");
+if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 2) fail("relationships page does not use exactly the two approved Relate motion moments");
+else pass("relationships page uses exactly the two approved Relate motion moments");
 const [sourceMobileArchive, builtMobileArchive] = await Promise.all([
   read("src/assets/media/relate/archive-accumulation-mobile.jpg"),
   read("_site/assets/media/relate/archive-accumulation-mobile.jpg")
@@ -322,13 +328,12 @@ else pass("relationships page omits superseded Relate sections");
 const paperPath = "_site/relationships/the-relationship-as-unit-of-analysis/index.html";
 const paperPage = (await read(paperPath)).toString("utf8");
 const paperRequired = [
-  [/<title>The Preserved Relationship as the Unit of Analysis \| Hii<\/title>/, "page title"],
+  [/<title>The Preserved Relationship as a Unit of Analysis \| Hii<\/title>/, "page title"],
   [/<meta name="robots" content="noindex">/, "temporary noindex"],
   [/<link rel="canonical" href="https:\/\/hii\.earth\/relationships\/the-relationship-as-unit-of-analysis\/">/, "canonical URL"],
   [/Conceptual and methods paper\. Not peer reviewed\. No formal case findings are reported\./, "approved paper status"],
   [/<iframe[^>]+class="paper-document-frame"[^>]+relationship-unit-working-paper-v0\.3\.pdf/, "embedded canonical PDF"],
   [/href="\/assets\/documents\/relationship-unit-working-paper-v0\.3\.pdf" download/, "downloadable canonical PDF"],
-  [/href="https:\/\/docs\.google\.com\/document\/d\/10mPXr8oiUNYa2eqgo1J9xDyNz7DZBPXa_Rv9jGNBOMI\/edit"/, "direct paper link"],
   [/The archive does not prove the hypothesis[\s\S]*It makes the hypothesis testable\./, "approved archive boundary"],
   [/18\+ month/, "approved longitudinal duration"],
   [/Human participant[\s\S]*AI and product state[\s\S]*Preservation infrastructure[\s\S]*Interaction history[\s\S]*External context/, "five-part relational system"],
@@ -402,9 +407,9 @@ const careRequired = [
   [/Now forming/, "active roundtable status"],
   [/Available for organizations/, "organizational workshop status"],
   [/Available by inquiry/, "advisory inquiry status"],
-  [/Request a September roundtable seat/, "roundtable recruitment action"],
+  [/Register your interest/, "roundtable recruitment action"],
   [/href="#care-programs">Explore CARE programs/, "first-window CARE programs action"],
-  [/href="\/mental-health\/roundtable\/">Join the Founding Clinician Roundtable/, "first-window roundtable action"],
+  [/href="\/mental-health\/roundtable\/">Explore the Founding Clinician Roundtable/, "first-window roundtable action"],
   [/Explore a workshop/, "workshop inquiry action"],
   [/Discuss an advisory session/, "advisory inquiry action"],
   [/Hii offerings are educational and strategic/, "shared offering boundary"],
@@ -461,12 +466,11 @@ else pass("CARE pilot confirmation page is present");
 
 const roundtablePage = (await read("_site/mental-health/roundtable/index.html")).toString("utf8");
 for (const [pattern, label] of [
-  [/Request a roundtable seat/, "primary seat-request action"],
-  [/6:00 to 7:00 PM Central/, "Milwaukee session time"],
-  [/12:00 to 1:00 PM Central/, "Zoom session time"],
-  [/hii-clinician-roundtable-invitation\.webp/, "display invitation"],
-  [/data-share-invitation/, "enhanced invitation sharing"],
-  [/hii-clinician-roundtable-invitation\.webp" download/, "downloadable invitation"]
+  [/Register your interest/, "primary interest action"],
+  [/Future roundtable dates to be confirmed/, "undated participation status"],
+  [/Milwaukee area · In person/, "in-person format"],
+  [/Virtual · Zoom/, "virtual format"],
+  [/data-share-invitation/, "enhanced invitation sharing"]
 ]) {
   if (!pattern.test(roundtablePage)) fail(`roundtable page is missing ${label}`);
   else pass(`roundtable page includes ${label}`);
