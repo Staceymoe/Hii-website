@@ -539,26 +539,20 @@ for (const route of ["relationships", "mental-health", "understand", "adaptation
   else pass(`sitemap includes /${route}/`);
 }
 
-const builtFrontDoorJs = (await read("_site/front-door.js")).toString("utf8");
+const builtFrontDoor = (await read("_site/index.html")).toString("utf8");
 const frontDoorRoutes = [
-  ["Relate", "/relationships/"],
-  ["Adapt", "/adaptation/"],
-  ["Care", "/mental-health/"],
-  ["Prepare", "/institutional-readiness/"],
-  ["Govern", "/governance/"],
-  ["Understand", "/understand/"],
-  ["Study", "/research/"]
+  ["Relate", "/relationships/"], ["Adapt", "/adaptation/"],
+  ["Care", "/mental-health/"], ["Prepare", "/institutional-readiness/"],
+  ["Govern", "/governance/"], ["Understand", "/understand/"], ["Study", "/research/"]
 ];
 for (const [destination, route] of frontDoorRoutes) {
-  if (!builtFrontDoorJs.includes(`destination === '${destination}') window.location.assign('${route}')`)) fail(`front door lacks the ${destination} routing seam`);
-  else pass(`front door routes ${destination} to ${route}`);
+  if (!builtFrontDoor.includes('data-destination="' + destination + '" href="' + route + '"')) fail("front door lacks immediate native route: " + destination);
+  else pass("front door routes " + destination + " to " + route);
 }
-
-const approvedSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
-const approvedSourceHash = sha(approvedSource);
-if (approvedSourceHash !== "e4ebf7ab4ff0cc0fbf60dce6aafc760f77b41996d254869de337e56a9f44e1b0") {
-  fail("approved front-door HTML checksum changed");
-}
+if (!builtFrontDoor.includes('href="/relationships/research-inquiry/"')) fail("front door lacks contact action");
+if (/data-hero-motion|autoplay|<video[^>]+\bsrc=/.test(builtFrontDoor)) fail("front door has blocking or eagerly loaded video");
+const candidateSource = (await read("restart-front-door/index.html")).toString("utf8").replace(/\r\n/g, "\n");
+if (sha(candidateSource) !== "ca1ea3fe865a6252c1050467a1d13ad7f29d2e68f7db5e36d5255bf89ab35729") fail("pinned front-door candidate HTML changed");
 
 if (failures.length) {
   console.error("\nBuild checks failed:");

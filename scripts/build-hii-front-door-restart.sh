@@ -16,11 +16,25 @@ cp restart-front-door/front-door.css "$OUT/front-door.css"
 cp restart-front-door/front-door.js "$OUT/front-door.js"
 cp restart-front-door/hii-hero-front-door-final-frame.jpg "$OUT/media/hii-hero-front-door-final-frame.jpg"
 
-python -m pip install --quiet --disable-pip-version-check gdown
-
-gdown "https://drive.google.com/uc?id=${HERO_ID}" -O "$OUT/media/hii-hero-front-door-approved.mp4"
-gdown "https://drive.google.com/uc?id=${FILM_ID}" -O "$OUT/media/hii-film-approved-web-1080p.mp4"
-gdown "https://drive.google.com/uc?id=${MOBILE_FILM_ID}" -O "$OUT/media/hii-film-mobile-vertical.mp4"
+# Reuse byte-identical media from the current verified deployment if available.
+# Drive remains a fallback; the original SHA-256 and size checks still apply.
+MEDIA_BASE="https://6b1f3021cf8402ca37fb6023--hiiearth.netlify.app/media"
+fetch_approved() {
+  local file="$1" id="$2" expected="$3"
+  local target="$OUT/media/$file"
+  if curl -fsSL --retry 1 --max-time 90 "$MEDIA_BASE/$file" -o "$target" &&
+    [[ "$(sha256sum "$target" | awk '{print $1}')" == "$expected" ]]; then
+    return 0
+  fi
+  rm -f "$target"
+  if ! command -v gdown >/dev/null 2>&1; then
+    python -m pip install --quiet --disable-pip-version-check gdown
+  fi
+  gdown "https://drive.google.com/uc?id=${id}" -O "$target"
+}
+fetch_approved "hii-hero-front-door-approved.mp4" "$HERO_ID" "$HERO_SHA"
+fetch_approved "hii-film-approved-web-1080p.mp4" "$FILM_ID" "$FILM_SHA"
+fetch_approved "hii-film-mobile-vertical.mp4" "$MOBILE_FILM_ID" "$MOBILE_FILM_SHA"
 
 ACTUAL_HERO_SHA="$(sha256sum "$OUT/media/hii-hero-front-door-approved.mp4" | awk '{print $1}')"
 ACTUAL_FILM_SHA="$(sha256sum "$OUT/media/hii-film-approved-web-1080p.mp4" | awk '{print $1}')"
