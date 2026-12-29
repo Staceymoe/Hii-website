@@ -107,6 +107,7 @@ const required = [
   [/Observation becomes a testable research agenda/, "research-agenda callout"],
   [/href="#current-working-paper">Explore the paper/, "same-page embedded-paper action"],
   [/class="archive-evidence-field"[\s\S]*Top 1%[\s\S]*of ChatGPT users[\s\S]*ranked by message volume/, "dated archive evidence graphic and accurate recap scope"],
+  [/175,000\+<\/dt>[\s\S]*Preserved message records[\s\S]*1,715\+<\/dt>[\s\S]*December 10, 2026/, "conservative dated archive record total"],
   [/archive-accumulation-desktop\.jpg/, "preserved archive-accumulation artwork"],
   [/research-meaning\.png/, "approved research-meaning graphic"],
   [/Waking ÆLYSIA/, "approved publication"],
