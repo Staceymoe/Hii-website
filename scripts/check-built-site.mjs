@@ -303,8 +303,8 @@ for (const [filename, expectedSha] of Object.entries(responsiveSystemAssets)) {
   if (!sourceAsset.equals(builtAsset)) fail(`built ${filename} differs from its approved source asset`);
 }
 if (!failures.some((item) => item.includes("relational-system-") && item.includes("differs"))) pass("responsive relationship-system motion and poster assets are byte-identical to their approved sources");
-if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 3) fail("relationships page does not use exactly the three approved Relate motion moments");
-else pass("relationships page uses exactly the three approved Relate motion moments");
+if ((page.match(/<video[^>]+data-relate-motion/g) || []).length !== 2) fail("relationships page does not use exactly the two approved Relate motion moments");
+else pass("relationships page uses exactly the two approved Relate motion moments");
 const [sourceMobileArchive, builtMobileArchive] = await Promise.all([
   read("src/assets/media/relate/archive-accumulation-mobile.jpg"),
   read("_site/assets/media/relate/archive-accumulation-mobile.jpg")
