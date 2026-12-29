@@ -17,6 +17,7 @@ assert.ok(!/\bautoplay\b|preload="auto"|12\.2/.test(html));
 assert.ok(!/<video[^>]+\bsrc=/.test(html));
 assert.ok(html.includes('data-opening-motion muted playsinline preload="none"'));
 assert.ok(html.includes('data-skip-intro hidden'));
+assert.ok(!html.includes('data-replay-intro'),"no replay button");
 assert.ok(css.includes("prefers-reduced-motion: reduce"));
 assert.ok(html.includes('href="/media/hii-film-approved-web-1080p.mp4" data-film-open'));
 assert.ok(!/\.destinations\s*\{[^}]*\b(?:visibility\s*:\s*hidden|opacity\s*:\s*0|display\s*:\s*none|pointer-events\s*:\s*none)/s.test(css));
@@ -24,32 +25,30 @@ assert.ok(!/\.destinations\s*\{[^}]*\b(?:visibility\s*:\s*hidden|opacity\s*:\s*0
 function harness({seen=false, reduced=false, returning=false, mobile=false, reject=false}={}) {
   const node=(extra={})=>({hidden:true, focused:false, events:{}, addEventListener(n,cb){this.events[n]=cb;}, focus(){this.focused=true;}, ...extra});
   const media=()=>node({play(){return reject?Promise.reject(new Error("autoplay blocked")):Promise.resolve();},pause(){},load(){},removeAttribute(key){delete this[key];},classList:{add(){},remove(){}}});
-  const opening=media(), skip=node(), replay=node(), firstWorld=node(), film=media(), trigger=node(), close=node();
+  const opening=media(), skip=node(), firstWorld=node(), film=media(), trigger=node(), close=node();
   const dialog=node({showModal(){this.open=true;},close(){this.open=false;this.events.close?.();}});
-  const mapping={"[data-opening-motion]":opening,"[data-skip-intro]":skip,"[data-replay-intro]":replay,"[data-destination]":firstWorld,"[data-film-layer]":dialog,"[data-hii-film]":film,"[data-return-hii]":close};
+  const mapping={"[data-opening-motion]":opening,"[data-skip-intro]":skip,"[data-destination]":firstWorld,"[data-film-layer]":dialog,"[data-hii-film]":film,"[data-return-hii]":close};
   let timeout; let storageSeen=seen; let delay;
   const window={matchMedia:q=>({matches:q.includes('reduced-motion')?reduced:mobile,addEventListener(){}}),location:{search:returning?'?return=hii':''},setTimeout:(cb,ms)=>{timeout=cb;delay=ms;return 1;},clearTimeout:()=>{timeout=null;}};
   const localStorage={getItem:()=>storageSeen?'1':null,setItem:()=>{storageSeen=true;}};
   vm.runInNewContext(js,{window,document:{querySelector:key=>mapping[key],querySelectorAll:()=>[trigger],activeElement:null},URLSearchParams,localStorage});
-  return {opening,skip,replay,firstWorld,film,trigger,dialog,close, get timeout(){return timeout;}, get delay(){return delay;}, get storageSeen(){return storageSeen;}};
+  return {opening,skip,firstWorld,film,trigger,dialog,close, get timeout(){return timeout;}, get delay(){return delay;}, get storageSeen(){return storageSeen;}};
 }
 let h=harness();
-assert.equal(h.opening.src,"/assets/media/observatory/hii-opening-3s.mp4");
+assert.equal(h.opening.src,"/assets/media/observatory/hii-opening-5s.mp4");
 assert.equal(h.skip.hidden,false,"skip immediately available");
-assert.equal(h.delay,3200,"wall-clock ceiling");
+assert.equal(h.delay,5500,"wall-clock ceiling");
 assert.equal(h.storageSeen,true);
 assert.equal(h.film.src,undefined,"long film not fetched during opening");
 h.skip.events.click();
 assert.equal(h.opening.src,undefined,"skip releases opening source");
-assert.equal(h.replay.hidden,false);
 assert.equal(h.firstWorld.focused,true);
-h.replay.events.click();
+h=harness();
 assert.equal(h.skip.hidden,false);
 h.opening.events.ended();
 assert.equal(h.opening.src,undefined,"final still visible at end");
 for (const params of [{seen:true},{reduced:true},{returning:true}]) {
-  h=harness(params);assert.equal(h.opening.src,undefined,"returning/reduced-motion/session return does not fetch opening");assert.equal(h.replay.hidden,false);
-}
+  h=harness(params);assert.equal(h.opening.src,undefined,"returning/reduced-motion/session return does not fetch opening");}
 h=harness();h.timeout();assert.equal(h.opening.src,undefined,"slow video times out");
 h=harness({reject:true});await Promise.resolve();await Promise.resolve();assert.equal(h.opening.src,undefined,"blocked autoplay settles");
 for(const mobile of [false,true]) {
@@ -60,4 +59,4 @@ for(const mobile of [false,true]) {
  h.close.events.click();
  assert.equal(h.film.src,undefined,"film network source released on close");
 }
-console.log("Native seven-world links, canonical mission, static fallback, skip, three-second ceiling, replay, returning/reduced-motion and lazy film verified.");
+console.log("Native seven-world links, canonical mission, static fallback, skip, five-second ceiling, returning/reduced-motion and lazy film verified.");
